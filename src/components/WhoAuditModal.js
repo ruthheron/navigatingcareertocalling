@@ -1,0 +1,331 @@
+"use client";
+
+import { useState } from "react";
+import { motion, AnimatePresence } from "framer-motion";
+
+const QUESTIONS = [
+  { id: 1,  text: "I feel connected to who I am beyond my job title.", reverse: false },
+  { id: 2,  text: "My self-worth is not dependent on performance or achievement.", reverse: false },
+  { id: 3,  text: "I can separate my identity from my leadership role.", reverse: false },
+  { id: 4,  text: "I lead from my values rather than external validation.", reverse: false },
+  { id: 5,  text: "I often feel pressured to constantly prove myself.", reverse: true },
+  { id: 6,  text: "I protect boundaries that support my wellbeing and sustainability.", reverse: false },
+  { id: 7,  text: "I know what genuinely matters to me as a leader.", reverse: false },
+  { id: 8,  text: "I sometimes lose myself in responsibility and expectation.", reverse: true },
+  { id: 9,  text: "I feel aligned between who I am and how I lead.", reverse: false },
+  { id: 10, text: "I give myself permission to lead authentically rather than perform constantly.", reverse: false },
+];
+
+function getDiagnosis(score) {
+  if (score <= 27) {
+    return {
+      title: "The Performing Leader",
+      description: "You may be leading primarily from your DO. You are capable, committed, and responsible — but leadership may have become heavily connected to performance, pressure, or proving yourself.",
+      reflection: "What would change if you led more from identity than expectation?",
+    };
+  } else if (score <= 39) {
+    return {
+      title: "The Transitioning Leader",
+      description: "You are becoming more aware of the difference between WHO you are and what you do. You may already be questioning leadership patterns that no longer feel sustainable, and you are beginning to reconnect with your values, boundaries, and authentic leadership presence.",
+      reflection: "What parts of yourself need more protection and attention?",
+    };
+  } else {
+    return {
+      title: "The WHO-Led Leader",
+      description: "You are leading from a grounded sense of identity. You understand that sustainable leadership requires self-awareness, alignment, and authenticity — not just achievement.",
+      reflection: "How can you continue protecting the leadership practices that keep you grounded?",
+    };
+  }
+}
+
+const slideVariants = {
+  initial: { opacity: 0, x: 50 },
+  animate: { opacity: 1, x: 0, transition: { duration: 0.3 } },
+  exit: { opacity: 0, x: -50, transition: { duration: 0.2 } },
+};
+
+export default function WhoAuditModal({ isOpen, onClose }) {
+  const [phase, setPhase] = useState("intro"); // intro | questions | results
+  const [currentQuestion, setCurrentQuestion] = useState(0);
+  const [answers, setAnswers] = useState([]);
+  const [isRedirecting, setIsRedirecting] = useState(false);
+  const [paymentError, setPaymentError] = useState("");
+
+  if (!isOpen) return null;
+
+  const handleSelectScore = (value) => {
+    const score = QUESTIONS[currentQuestion].reverse ? 6 - value : value;
+    const updatedAnswers = [...answers, score];
+    setAnswers(updatedAnswers);
+    if (currentQuestion < QUESTIONS.length - 1) {
+      setCurrentQuestion(currentQuestion + 1);
+    } else {
+      setPhase("results");
+    }
+  };
+
+  const handleBack = () => {
+    if (phase === "questions" && currentQuestion === 0) {
+      setPhase("intro");
+      setAnswers([]);
+    } else if (phase === "questions") {
+      setCurrentQuestion(currentQuestion - 1);
+      setAnswers(answers.slice(0, -1));
+    }
+  };
+
+  const handleReset = () => {
+    setPhase("intro");
+    setCurrentQuestion(0);
+    setAnswers([]);
+    setPaymentError("");
+  };
+
+  const handleJoinExperience = async () => {
+    setIsRedirecting(true);
+    setPaymentError("");
+    try {
+      const res = await fetch("/api/checkout", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({}),
+      });
+      const data = await res.json();
+      if (!res.ok || !data.url) throw new Error(data.error || "Could not start checkout.");
+      window.location.href = data.url;
+    } catch (err) {
+      setPaymentError("Something went wrong. Please try again.");
+      setIsRedirecting(false);
+    }
+  };
+
+  const totalScore = answers.reduce((sum, s) => sum + s, 0);
+  const diagnosis = getDiagnosis(totalScore);
+
+  const progressPct =
+    phase === "intro" ? 0
+    : phase === "questions" ? (currentQuestion / QUESTIONS.length) * 100
+    : 100;
+
+  return (
+    <div className="fixed inset-0 z-50 flex items-center justify-center p-4">
+      {/* Backdrop */}
+      <motion.div
+        initial={{ opacity: 0 }}
+        animate={{ opacity: 1 }}
+        exit={{ opacity: 0 }}
+        onClick={onClose}
+        className="absolute inset-0 bg-[#03100d]/40 backdrop-blur-sm"
+      />
+
+      {/* Modal Card */}
+      <motion.div
+        initial={{ opacity: 0, scale: 0.95, y: 20 }}
+        animate={{ opacity: 1, scale: 1, y: 0 }}
+        exit={{ opacity: 0, scale: 0.95, y: 20 }}
+        transition={{ type: "spring", damping: 25, stiffness: 350 }}
+        className="relative bg-white w-full max-w-2xl rounded-3xl overflow-hidden shadow-2xl border border-surface-container/60 z-10 flex flex-col max-h-[90vh]"
+      >
+        {/* Header */}
+        <div className="p-6 border-b border-surface-container flex items-center justify-between bg-white">
+          <div className="flex items-center gap-2">
+            <span className="material-symbols-outlined text-accent-gold">analytics</span>
+            <span className="font-label-md text-sm font-semibold tracking-wider uppercase text-primary">
+              WHO Audit
+            </span>
+          </div>
+          <button
+            onClick={onClose}
+            className="text-on-surface-variant hover:text-primary transition-colors p-1 rounded-full hover:bg-surface-container"
+          >
+            <span className="material-symbols-outlined text-xl">close</span>
+          </button>
+        </div>
+
+        {/* Progress Bar */}
+        {phase !== "intro" && (
+          <div className="h-1 bg-surface-container w-full">
+            <motion.div
+              className="h-full bg-accent-gold"
+              initial={{ width: "0%" }}
+              animate={{ width: `${progressPct}%` }}
+              transition={{ duration: 0.3 }}
+            />
+          </div>
+        )}
+
+        {/* Content */}
+        <div className="flex-1 overflow-y-auto p-8 md:p-10">
+          <AnimatePresence mode="wait">
+
+            {/* Intro */}
+            {phase === "intro" && (
+              <motion.div
+                key="intro"
+                variants={slideVariants}
+                initial="initial"
+                animate="animate"
+                exit="exit"
+                className="space-y-6 text-center"
+              >
+                <div className="space-y-3">
+                  <span className="font-label-sm text-xs text-accent-gold uppercase tracking-[0.2em] font-semibold">
+                    Reflective Leadership Diagnostic
+                  </span>
+                  <h3 className="font-headline-lg text-2xl md:text-3xl text-primary font-bold leading-snug">
+                    Are You Leading From Identity… or Performance?
+                  </h3>
+                  <p className="font-body-md text-sm md:text-base text-on-surface-variant max-w-md mx-auto">
+                    A quick reflective leadership diagnostic designed to help you reconnect with who you are beyond your role.
+                  </p>
+                </div>
+                <div className="flex items-center justify-center gap-2 text-sm text-on-surface-variant">
+                  <span className="material-symbols-outlined text-accent-gold text-base">quiz</span>
+                  <span>10 questions · Scale of 1–5</span>
+                </div>
+                <button
+                  onClick={() => setPhase("questions")}
+                  className="bg-accent-gold text-white py-4 px-10 rounded-xl font-label-md text-sm hover:bg-[#a6824a] transition-all shadow-md inline-flex items-center gap-2 mt-2 cursor-pointer"
+                >
+                  Take the WHO Audit
+                  <span className="material-symbols-outlined text-sm">arrow_forward</span>
+                </button>
+              </motion.div>
+            )}
+
+            {/* Questions */}
+            {phase === "questions" && (
+              <motion.div
+                key={`q-${currentQuestion}`}
+                variants={slideVariants}
+                initial="initial"
+                animate="animate"
+                exit="exit"
+                className="space-y-8"
+              >
+                <div className="space-y-1">
+                  <span className="font-label-sm text-xs text-accent-gold uppercase tracking-widest font-semibold">
+                    Question {currentQuestion + 1} of {QUESTIONS.length}
+                  </span>
+                  <h3 className="font-headline-md text-xl md:text-2xl text-primary font-medium leading-snug pt-1">
+                    {QUESTIONS[currentQuestion].text}
+                  </h3>
+                </div>
+
+                <div className="space-y-3">
+                  <div className="flex justify-between text-[10px] text-on-surface-variant/60 uppercase tracking-wider font-label-sm px-1">
+                    <span>Strongly Disagree</span>
+                    <span>Strongly Agree</span>
+                  </div>
+                  <div className="flex gap-2 md:gap-3">
+                    {[1, 2, 3, 4, 5].map((val) => (
+                      <button
+                        key={val}
+                        onClick={() => handleSelectScore(val)}
+                        className="flex-1 py-5 flex items-center justify-center rounded-2xl border border-outline-variant/30 hover:border-accent-gold hover:bg-accent-gold/5 transition-all group cursor-pointer"
+                      >
+                        <span className="text-lg md:text-xl font-semibold text-on-surface-variant group-hover:text-accent-gold transition-colors">
+                          {val}
+                        </span>
+                      </button>
+                    ))}
+                  </div>
+                </div>
+
+                <button
+                  onClick={handleBack}
+                  className="inline-flex items-center gap-2 text-on-surface-variant hover:text-primary text-sm font-label-md transition-colors"
+                >
+                  <span className="material-symbols-outlined text-sm">arrow_back</span>
+                  {currentQuestion === 0 ? "Back to intro" : "Back to previous question"}
+                </button>
+              </motion.div>
+            )}
+
+
+            {/* Results */}
+            {phase === "results" && (
+              <motion.div
+                key="results"
+                variants={slideVariants}
+                initial="initial"
+                animate="animate"
+                exit="exit"
+                className="space-y-6"
+              >
+                <div className="text-center space-y-2">
+                  <span className="font-label-sm text-xs text-accent-gold uppercase tracking-[0.2em] font-semibold">
+                    Your WHO Audit Result
+                  </span>
+                  <h3 className="font-headline-lg text-2xl md:text-3xl text-primary font-bold">
+                    {diagnosis.title}
+                  </h3>
+                </div>
+
+                <div className="bg-surface-container-low/60 border border-outline-variant/20 rounded-2xl p-6 space-y-4">
+                  <p className="font-body-md text-sm md:text-base text-on-surface-variant leading-relaxed">
+                    {diagnosis.description}
+                  </p>
+                  <div className="border-t border-outline-variant/20 pt-4 space-y-2">
+                    <h4 className="font-label-md text-xs font-semibold text-accent-gold uppercase tracking-wider">
+                      Reflection:
+                    </h4>
+                    <p className="font-body-md text-sm md:text-base text-primary leading-relaxed italic">
+                      {diagnosis.reflection}
+                    </p>
+                  </div>
+                </div>
+
+                {/* CTA */}
+                <div className="border border-outline-variant/20 rounded-2xl p-6 space-y-3 text-center">
+                  <p className="font-label-sm text-xs text-on-surface-variant/70 uppercase tracking-wider">
+                    If this audit resonated with you
+                  </p>
+                  <h4 className="font-headline-md text-lg md:text-xl text-primary font-semibold leading-snug">
+                    Join the Monthly Leadership Experience - Lead Without Losing Yourself 
+                  </h4>
+                  <p className="font-body-md text-sm text-on-surface-variant leading-relaxed max-w-sm mx-auto">
+             A Monthly Leadership Reflection Experience - For leaders who want to reconnect with identity,
+purpose, and sustainable leadership without losing themselves underneath performance and
+pressure.
+                  </p>
+                  <button
+                    onClick={handleJoinExperience}
+                    disabled={isRedirecting}
+                    className="inline-flex items-center gap-2 bg-primary text-white py-3.5 px-8 rounded-xl font-label-md text-sm hover:bg-primary/90 transition-all shadow-sm mt-2 disabled:opacity-60 cursor-pointer"
+                  >
+                    {isRedirecting ? (
+                      <>
+                        <svg className="animate-spin h-4 w-4 text-white" fill="none" viewBox="0 0 24 24">
+                          <circle className="opacity-25" cx="12" cy="12" r="10" stroke="currentColor" strokeWidth="4" />
+                          <path className="opacity-75" fill="currentColor" d="M4 12a8 8 0 018-8V0C5.373 0 0 5.373 0 12h4zm2 5.291A7.962 7.962 0 014 12H0c0 3.042 1.135 5.824 3 7.938l3-2.647z" />
+                        </svg>
+                        Redirecting to payment…
+                      </>
+                    ) : (
+                      <>
+                        <span className="material-symbols-outlined text-sm">lock</span>
+                        Join the Experience — £27
+                      </>
+                    )}
+                  </button>
+                  {paymentError && (
+                    <p className="text-xs text-error mt-2">{paymentError}</p>
+                  )}
+                </div>
+
+                <button
+                  onClick={handleReset}
+                  className="w-full text-center text-on-surface-variant hover:text-primary text-sm font-label-md transition-colors py-2"
+                >
+                  Retake the Audit
+                </button>
+              </motion.div>
+            )}
+
+          </AnimatePresence>
+        </div>
+      </motion.div>
+    </div>
+  );
+}

@@ -1,0 +1,19 @@
+{
+  "permissions": {
+    "allow": [
+      "PowerShell(Get-ChildItem -Path \"d:\\\\Dev Projects\\\\lead-without-losing-yourself\" -Force | Select-Object Name, @{Name='Type'; Expression={if\\($_.PSIsContainer\\){'Folder'}else{'File'}}} | Format-Table -AutoSize)",
+      "PowerShell(Get-ChildItem -Path \"d:\\\\Dev Projects\\\\lead-without-losing-yourself\" -Recurse -Depth 1 -Force | Where-Object {-not $_.PSPath.Contains\\('\\\\.claude\\\\'\\)} | Select-Object Name, @{Name='Type'; Expression={if\\($_.PSIsContainer\\){'Folder'}else{'File'}}} | Format-Table -AutoSize)",
+      "Bash(npm --version)",
+      "Bash(npx --version)",
+      "Bash(npx create-next-app@14 . --no-typescript --tailwind --eslint --app --src-dir --import-alias \"@/*\" --use-npm)",
+      "Bash(npm install *)",
+      "Bash(New-Item -ItemType Directory -Force \"d:\\\\Dev Projects\\\\lead-without-losing-yourself\\\\src\\\\app\\\\api\\\\checkout\")",
+      "Bash(Out-Null)",
+      "Bash(New-Item -ItemType Directory -Force \"d:\\\\Dev Projects\\\\lead-without-losing-yourself\\\\src\\\\app\\\\payment\\\\success\")",
+      "Bash(New-Item -ItemType Directory -Force \"d:\\\\Dev Projects\\\\lead-without-losing-yourself\\\\src\\\\app\\\\payment\\\\cancel\")",
+      "Bash(Write-Output \"Directories created\")",
+      "PowerShell(cd \"d:\\\\Dev Projects\\\\lead-without-losing-yourself\"; node --use-system-ca \\(Get-Command npm\\).Source install stripe 2>&1)",
+      "PowerShell(cd \"d:\\\\Dev Projects\\\\lead-without-losing-yourself\"; $env:NODE_EXTRA_CA_CERTS = \"\"; npm install stripe --legacy-peer-deps 2>&1)"
+    ]
+  }
+}
