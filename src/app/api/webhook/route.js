@@ -55,8 +55,7 @@ export async function POST(request) {
     });
 
     // Confirm to customer
-    if (customerEmail) {
-      await resend.emails.send({
+    await resend.emails.send({
         from: process.env.RESEND_FROM_EMAIL,
         to: "jasejay09@gmail.com",
         subject: "You're in — Lead Without Losing Yourself",
@@ -99,7 +98,6 @@ export async function POST(request) {
           </div>
         `,
       });
-    }
   }
 
   return Response.json({ received: true });
