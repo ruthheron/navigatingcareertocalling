@@ -33,7 +33,7 @@ export async function POST(request) {
     });
 
     // Notify Ruth
-    await resend.emails.send({
+    const { error: ruthError } = await resend.emails.send({
       from: process.env.RESEND_FROM_EMAIL,
       to: process.env.NOTIFICATION_EMAIL,
       subject: `New Payment — ${customerName} (${amount})`,
@@ -53,9 +53,10 @@ export async function POST(request) {
         </div>
       `,
     });
+    if (ruthError) console.error("Ruth email error:", ruthError);
 
     // Confirm to customer
-    await resend.emails.send({
+    const { error: customerError } = await resend.emails.send({
         from: process.env.RESEND_FROM_EMAIL,
         to: "jasejay09@gmail.com",
         subject: "You're in — Lead Without Losing Yourself",
@@ -98,6 +99,7 @@ export async function POST(request) {
           </div>
         `,
       });
+    if (customerError) console.error("Customer email error:", customerError);
   }
 
   return Response.json({ received: true });
