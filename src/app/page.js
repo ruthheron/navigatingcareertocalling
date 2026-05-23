@@ -5,6 +5,7 @@ import Image from "next/image";
 import { motion, AnimatePresence } from "framer-motion";
 import WhoAuditModal from "../components/WhoAuditModal";
 import ResourceForm from "../components/ResourceForm";
+import Header from "../components/Header";
 
 export default function Home() {
   const [isAuditOpen, setIsAuditOpen] = useState(false);
@@ -55,8 +56,9 @@ export default function Home() {
 
   return (
     <>
+      <Header onStartAudit={handleStartAudit} />
       {/* Hero Section */}
-      <header className="relative pt-16  overflow-hidden bg-background">
+      <header className="relative pt-24  overflow-hidden bg-background">
         {/* Abstract Watercolor Accents */}
         <motion.div
           animate={{
@@ -156,16 +158,17 @@ export default function Home() {
             initial={{ opacity: 0, scale: 0.95 }}
             animate={{ opacity: 1, scale: 1 }}
             transition={{ duration: 0.8, delay: 0.2 }}
-            className="flex-1 relative flex justify-center items-end self-end"
+            className="flex-1 flex justify-center items-center"
           >
-                <Image
-                  src="/images/ruth2.png"
-                  alt="Ruth Heron Portrait"
-                  width={500}
-                  height={600}
-                  priority
-                  className="w-full max-w-md mix-blend-multiply"
-                />
+            <div className="relative rounded-full overflow-hidden shadow-2xl ring-4 ring-[#C19A5B]/50 border-4 border-white w-80 h-80 md:w-96 md:h-96">
+              <Image
+                src="/images/ruth2.png"
+                alt="Ruth Heron Portrait"
+                fill
+                priority
+                className="object-cover object-top"
+              />
+            </div>
           </motion.div>
         </div>
       </header>
@@ -488,7 +491,7 @@ export default function Home() {
       </section>
 
       {/* Final CTA */}
-      <section className="py-24 text-center bg-surface-container-low/50 relative overflow-hidden border-t border-surface-container/20">
+      <section className="py-24 text-center bg-surface-container-high relative overflow-hidden border-t border-surface-container/20">
         <div className="absolute inset-0 opacity-30 pointer-events-none">
           <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[600px] h-[600px] watercolor-accent-gold rounded-full blur-[120px]" />
         </div>

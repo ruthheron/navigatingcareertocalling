@@ -16,9 +16,7 @@ export default function Header({ onStartAudit }) {
   }, []);
 
   const navLinks = [
-    { name: "Home", href: "#" },
-    { name: "Framework", href: "#framework" },
-    { name: "WHO Audit", href: "#audit" },
+  
     { name: "Reflection Pack", href: "#resources" },
     { name: "Meet Ruth", href: "#about" },
     { name: "Testimonials", href: "#testimonials" },
@@ -60,6 +58,12 @@ export default function Header({ onStartAudit }) {
                 </li>
               ))}
             </ul>
+            <a
+              href="#resources"
+              className="border border-accent-gold text-accent-gold px-5 py-2.5 rounded-full font-label-md text-xs hover:bg-accent-gold hover:text-white transition-all shadow-sm hover:shadow-md"
+            >
+              Join Event
+            </a>
             <button
               onClick={onStartAudit}
               className="bg-accent-gold text-white px-5 py-2.5 rounded-full font-label-md text-xs hover:bg-[#a6824a] transition-all shadow-sm hover:shadow-md cursor-pointer"
@@ -105,6 +109,13 @@ export default function Header({ onStartAudit }) {
                   </li>
                 ))}
               </ul>
+              <a
+                href="#resources"
+                onClick={() => setIsMobileMenuOpen(false)}
+                className="w-full border border-accent-gold text-accent-gold py-3 rounded-full font-label-md text-sm hover:bg-accent-gold hover:text-white transition-colors text-center block"
+              >
+                Join Event
+              </a>
               <button
                 onClick={() => {
                   setIsMobileMenuOpen(false);
