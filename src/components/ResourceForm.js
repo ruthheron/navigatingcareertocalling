@@ -126,7 +126,7 @@ export default function ResourceForm() {
               Thank You, {formData.name}!
             </h3>
             <p className="font-body-md text-sm text-on-surface-variant max-w-sm mx-auto">
-              Your download has started automatically. If it didn't, please click the button below to retrieve the PDF.
+              Your download has started automatically. If it didn&apos;t, please click the button below to retrieve the PDF.
             </p>
             <div className="pt-4 flex flex-col gap-3">
               <a

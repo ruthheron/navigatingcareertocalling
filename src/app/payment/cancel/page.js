@@ -19,7 +19,7 @@ export default function PaymentCancelPage() {
             No problem.
           </h1>
           <p className="font-body-md text-sm md:text-base text-on-surface-variant leading-relaxed">
-            Your payment was cancelled and you have not been charged. You can return and try again whenever you're ready.
+            Your payment was cancelled and you have not been charged. You can return and try again whenever you&apos;re ready.
           </p>
         </div>
 

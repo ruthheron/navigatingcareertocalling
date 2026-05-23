@@ -453,7 +453,7 @@ export default function Home() {
               className="rounded-2xl shadow-sm hover:shadow-md border border-zinc-100 bg-white px-6 py-5 flex flex-col justify-between"
             >
               <p className="italic text-xs leading-relaxed text-zinc-600 mb-4">
-                "Ruth Heron is not just a coach; she is a pillar of support and compassion. My journey with her has been nothing short of amazing. One of the standout qualities that sets her apart is her impeccable timing. It's as if she possesses a sixth sense when it comes to understanding exactly when and how to offer guidance and encouragement. Her ability to tune in to my needs and provide the right insights at the right moments has been nothing short of transformative."
+                &quot;Ruth Heron is not just a coach; she is a pillar of support and compassion. My journey with her has been nothing short of amazing. One of the standout qualities that sets her apart is her impeccable timing. It&apos;s as if she possesses a sixth sense when it comes to understanding exactly when and how to offer guidance and encouragement. Her ability to tune in to my needs and provide the right insights at the right moments has been nothing short of transformative.&quot;
               </p>
               <div className="flex items-center gap-3 pt-3 border-t border-zinc-100">
                 <div className="w-8 h-8 rounded-full bg-accent-gold/10 text-accent-gold flex items-center justify-center font-bold text-xs">

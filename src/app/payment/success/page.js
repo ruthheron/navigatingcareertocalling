@@ -16,7 +16,7 @@ export default function PaymentSuccessPage() {
         {/* Heading */}
         <div className="space-y-3">
           <h1 className="font-headline-lg text-2xl md:text-3xl text-primary font-bold">
-            You're in. Welcome.
+            You&apos;re in. Welcome.
           </h1>
           <p className="font-body-md text-sm md:text-base text-on-surface-variant leading-relaxed">
             Your payment is confirmed. Here is your link to Join.
