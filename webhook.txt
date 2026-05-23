@@ -1,0 +1,15 @@
+In production
+Once your site is deployed (e.g. Vercel), your app has a real public URL. You register it directly with Stripe — no tunnel needed:
+
+Stripe Dashboard → Developers → Webhooks → Add endpoint
+Set the URL to https://yourdomain.com/api/webhook
+Select the event: checkout.session.completed
+Stripe gives you a permanent whsec_... signing secret
+Add that to your production environment variables as STRIPE_WEBHOOK_SECRET
+From then on, every completed payment triggers Stripe to POST to your live URL, your webhook verifies the signature, and both emails fire automatically.
+
+6. Make a test payment using Stripe's test card:
+
+Card: 4242 4242 4242 4242
+Expiry: any future date
+CVC: any 3 digits
