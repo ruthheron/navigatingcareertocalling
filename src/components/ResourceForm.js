@@ -43,7 +43,7 @@ export default function ResourceForm() {
         </span>
       </div>
 
-      <div className="p-10">
+      <div className="p-6 md:p-10">
       <AnimatePresence mode="wait">
         {status !== "success" ? (
           <motion.div
@@ -78,7 +78,7 @@ export default function ResourceForm() {
                   placeholder="Name"
                   value={formData.name}
                   onChange={(e) => setFormData({ ...formData, name: e.target.value })}
-                  className="w-full bg-surface-container-low border-none rounded-lg px-4 py-3 placeholder:text-outline-variant focus:ring-2 focus:ring-[#5a7d83] transition-all font-body-md text-sm text-on-surface"
+                  className="w-full bg-white border border-outline-variant rounded-lg px-4 py-3 placeholder:text-outline-variant focus:outline-none focus:ring-2 focus:ring-[#C19A5B] focus:border-[#C19A5B] transition-all font-body-md text-sm text-on-surface"
                 />
               </div>
               <div>
@@ -88,7 +88,7 @@ export default function ResourceForm() {
                   placeholder="Email"
                   value={formData.email}
                   onChange={(e) => setFormData({ ...formData, email: e.target.value })}
-                  className="w-full bg-surface-container-low border-none rounded-lg px-4 py-3 placeholder:text-outline-variant focus:ring-2 focus:ring-[#5a7d83] transition-all font-body-md text-sm text-on-surface"
+                  className="w-full bg-white border border-outline-variant rounded-lg px-4 py-3 placeholder:text-outline-variant focus:outline-none focus:ring-2 focus:ring-[#C19A5B] focus:border-[#C19A5B] transition-all font-body-md text-sm text-on-surface"
                 />
               </div>
 
@@ -106,7 +106,10 @@ export default function ResourceForm() {
                     Preparing Reflection Pack...
                   </>
                 ) : (
-                  "Download Now"
+                  <>
+                    
+                    Yes, Send It to Me
+                  </>
                 )}
               </button>
             </form>

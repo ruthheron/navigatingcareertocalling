@@ -59,7 +59,7 @@ export default function Header({ onStartAudit }) {
               ))}
             </ul>
             <a
-              href="#resources"
+              href="#join-event"
               className="border border-accent-gold text-accent-gold px-5 py-2.5 rounded-full font-label-md text-xs hover:bg-accent-gold hover:text-white transition-all shadow-sm hover:shadow-md"
             >
               Join Event
@@ -110,7 +110,7 @@ export default function Header({ onStartAudit }) {
                 ))}
               </ul>
               <a
-                href="#resources"
+                href="#join-event"
                 onClick={() => setIsMobileMenuOpen(false)}
                 className="w-full border border-accent-gold text-accent-gold py-3 rounded-full font-label-md text-sm hover:bg-accent-gold hover:text-white transition-colors text-center block"
               >

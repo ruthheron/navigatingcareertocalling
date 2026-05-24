@@ -131,7 +131,7 @@ export default function WhoAuditModal({ isOpen, onClose }) {
           <div className="flex items-center gap-2">
             <span className="material-symbols-outlined text-accent-gold">analytics</span>
             <span className="font-label-md text-sm font-semibold tracking-wider uppercase text-primary">
-              WHO Audit
+          THE WHO AUDIT
             </span>
           </div>
           <button
@@ -170,7 +170,7 @@ export default function WhoAuditModal({ isOpen, onClose }) {
               >
                 <div className="space-y-3">
                   <span className="font-label-sm text-xs text-accent-gold uppercase tracking-[0.2em] font-semibold">
-                    Reflective Leadership Diagnostic
+                    THE WHO AUDIT
                   </span>
                   <h3 className="font-headline-lg text-2xl md:text-3xl text-primary font-bold leading-snug">
                     Are You Leading From Identity… or Performance?
@@ -277,14 +277,14 @@ export default function WhoAuditModal({ isOpen, onClose }) {
                 </div>
 
                 {/* CTA */}
-                <div className="border border-outline-variant/20 rounded-2xl p-6 space-y-3 text-center">
+                <div className="border border-accent-gold/40 bg-accent-gold/5 rounded-2xl p-8 space-y-4 text-center">
                   <p className="font-label-sm text-xs text-on-surface-variant/70 uppercase tracking-wider">
                     If this audit resonated with you
                   </p>
-                  <h4 className="font-headline-md text-lg md:text-xl text-primary font-semibold leading-snug">
+                  <h4 className=" text-lg md:text-xl text-primary font-semibold leading-snug">
                     Join the Monthly Leadership Experience - Lead Without Losing Yourself 
                   </h4>
-                  <p className="font-body-md text-sm text-on-surface-variant leading-relaxed max-w-sm mx-auto">
+                  <p className="font-body-md text-sm text-on-surface-variant leading-relaxed max-w-lg mx-auto">
              A Monthly Leadership Reflection Experience - For leaders who want to reconnect with identity,
 purpose, and sustainable leadership without losing themselves underneath performance and
 pressure.
@@ -292,7 +292,7 @@ pressure.
                   <button
                     onClick={handleJoinExperience}
                     disabled={isRedirecting}
-                    className="inline-flex items-center gap-2 bg-primary text-white py-3.5 px-8 rounded-xl font-label-md text-sm hover:bg-primary/90 transition-all shadow-sm mt-2 disabled:opacity-60 cursor-pointer"
+                    className="w-full flex items-center justify-center gap-2 bg-accent-gold text-white py-4 px-8 rounded-2xl font-label-md text-base hover:bg-accent-gold/90 transition-all shadow-md mt-2 disabled:opacity-60 cursor-pointer"
                   >
                     {isRedirecting ? (
                       <>
