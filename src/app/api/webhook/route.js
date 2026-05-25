@@ -58,7 +58,7 @@ export async function POST(request) {
     // Confirm to customer
     const { error: customerError } = await resend.emails.send({
         from: process.env.RESEND_FROM_EMAIL,
-        to: "jvsonjohnson@gmail.com",
+        to: customerEmail,
         subject: "You're in — Lead Without Losing Yourself",
         html: `
           <div style="font-family: Georgia, serif; max-width: 560px; margin: 0 auto; color: #1b1c1b; line-height: 1.7;">

@@ -438,7 +438,7 @@ export default function Home() {
               transition={{ duration: 0.3 }}
               className="rounded-2xl shadow-sm hover:shadow-md border border-zinc-100 bg-white px-6 py-5 flex flex-col justify-between"
             >
-              <p className="italic text-xs leading-relaxed text-zinc-600 mb-4">
+              <p className="italic text-md leading-relaxed text-zinc-600 mb-4">
                 &quot;Ruth Heron is not just a coach; she is a pillar of support and compassion. My journey with her has been nothing short of amazing. One of the standout qualities that sets her apart is her impeccable timing. It&apos;s as if she possesses a sixth sense when it comes to understanding exactly when and how to offer guidance and encouragement. Her ability to tune in to my needs and provide the right insights at the right moments has been nothing short of transformative.&quot;
               </p>
               <div className="flex items-center gap-3 pt-3 border-t border-zinc-100">
@@ -459,7 +459,7 @@ export default function Home() {
               transition={{ duration: 0.3 }}
               className="rounded-2xl shadow-sm hover:shadow-md border border-zinc-100 bg-white px-6 py-5 flex flex-col justify-between"
             >
-              <p className="italic text-xs leading-relaxed text-zinc-600 mb-4">
+              <p className="italic text-md leading-relaxed text-zinc-600 mb-4">
                 "Ruth is simply fantastic, incredibly perceptive and intuitive, and she has helped me enormously. Before I met Ruth, I was struggling to find a path forward professionally and was constantly getting in my own way. Ruth created a safe yet challenging space, and I have been able to find a way to walk forward with strength and power in my stride. As a former Chief Operating Officer myself, I have coached many people professionally, and I must say that Ruth is another level of fantastic."
               </p>
               <div className="flex items-center gap-3 pt-3 border-t border-zinc-100">

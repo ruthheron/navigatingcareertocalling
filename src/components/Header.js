@@ -16,10 +16,7 @@ export default function Header({ onStartAudit }) {
   }, []);
 
   const navLinks = [
-  
-    { name: "Reflection Pack", href: "#resources" },
-    { name: "Meet Ruth", href: "#about" },
-    { name: "Testimonials", href: "#testimonials" },
+
   ];
 
   return (
@@ -40,7 +37,7 @@ export default function Header({ onStartAudit }) {
               Ruth Heron
             </span>
             <span className="font-label-sm text-[10px] uppercase tracking-[0.2em] text-accent-gold -mt-1">
-              Leadership Reimagined
+             THE CAREER NAVIGATOR COACH
             </span>
           </a>
 
