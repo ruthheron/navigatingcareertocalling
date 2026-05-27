@@ -10,6 +10,7 @@ import Header from "../components/Header";
 export default function Home() {
   const [isAuditOpen, setIsAuditOpen] = useState(false);
   const [isJoining, setIsJoining] = useState(false);
+  const [lightboxSrc, setLightboxSrc] = useState(null);
 
   const handleStartAudit = () => {
     setIsAuditOpen(true);
@@ -101,7 +102,7 @@ export default function Home() {
                 initial={{ opacity: 0, scale: 0.9 }}
                 animate={{ opacity: 1, scale: 1 }}
                 transition={{ delay: 0.4, duration: 0.6 }}
-                className="text-accent-gold italic block mt-2"
+                className="text-[#cb847b] italic block mt-2"
               >
                 Losing Yourself
               </motion.span>
@@ -130,20 +131,20 @@ export default function Home() {
               <div className="flex flex-col sm:flex-row items-center justify-center md:justify-start gap-4 w-full">
                 <button
                   onClick={handleStartAudit}
-                  className="w-full sm:w-auto inline-flex items-center justify-center py-4 px-8 bg-[#C19A5B] text-white font-label-md text-sm hover:bg-[#a6824a] transition-all shadow-md hover:shadow-lg rounded-full cursor-pointer whitespace-nowrap"
+                  className="w-full sm:w-auto inline-flex items-center justify-center py-4 px-8 bg-[#c28b4e] text-white font-label-md text-sm hover:bg-[#a6763e] transition-all shadow-md hover:shadow-lg rounded-full cursor-pointer whitespace-nowrap"
                 >
                   Take the WHO Audit
                 </button>
                 <a
                   href="#join-event"
-                  className="w-full sm:w-auto inline-flex items-center justify-center px-8 py-4 bg-surface glass-panel text-primary font-label-md text-sm hover:bg-surface-variant transition-colors border !border-[#C19A5B] rounded-full text-center whitespace-nowrap"
+                  className="w-full sm:w-auto inline-flex items-center justify-center px-8 py-4 bg-surface glass-panel text-primary font-label-md text-sm hover:bg-surface-variant transition-colors border !border-[#c28b4e] rounded-full text-center whitespace-nowrap"
                 >
                   Join the Monthly Experience
                 </a>
               </div>
               <a
                 href="#resources"
-                className="inline-flex items-center gap-2 text-[#C19A5B] font-label-md text-sm hover:underline"
+                className="inline-flex items-center gap-2 text-[#cb847b] font-label-md text-sm hover:underline"
               >
                 Download Reflection Pack
                 <span className="material-symbols-outlined text-sm">
@@ -160,7 +161,7 @@ export default function Home() {
             transition={{ duration: 0.8, delay: 0.2 }}
             className="flex-1 flex justify-center items-center"
           >
-            <div className="relative rounded-full overflow-hidden shadow-2xl ring-4 ring-[#C19A5B]/50 border-4 border-white w-56 h-56 sm:w-72 sm:h-72 md:w-96 md:h-96">
+            <div className="relative rounded-full overflow-hidden shadow-2xl ring-4 ring-[#cb847b]/50 border-4 border-white w-56 h-56 sm:w-72 sm:h-72 md:w-96 md:h-96">
               <Image
                 src="/images/RuthH.png"
                 alt="Ruth Heron Portrait"
@@ -189,7 +190,7 @@ export default function Home() {
         </div>
 
         <div className="max-w-5xl mx-auto px-margin-mobile md:px-margin-desktop text-center mt-0 md:mt-12">
-          <h2 className="font-headline-lg text-2xl md:text-4xl text-[#C19A5B] leading-snug font-medium">
+          <h2 className="font-headline-lg text-2xl md:text-4xl text-[#cb847b] leading-snug font-medium">
             Many leaders spend years developing their role… while slowly becoming disconnected from themselves underneath it.
           </h2>
           <div className="mt-8 space-y-2">
@@ -207,20 +208,16 @@ export default function Home() {
       {/* Framework Section (WHO vs DO) */}
       <section className="py-24 relative bg-surface" id="framework">
         <div className="max-w-container-max mx-auto px-margin-mobile md:px-margin-desktop">
-          <motion.div 
-            {...fadeInUp}
-            className="flex justify-center mb-16"
-          >
-            <div className="relative group overflow-hidden rounded-2xl shadow-xl border border-surface-variant/40 max-w-lg w-full">
-              <Image
-                src="/images/Visual 1 for A4 or A5 Printing.png"
-                alt="WHO-HOW-DO Leadership Framework"
-                width={700}
-                height={394}
-                className="w-full h-auto transition-transform duration-500 group-hover:scale-[1.01]"
-              />
-            </div>
+          <motion.div {...fadeInUp} className="w-full mb-12 overflow-hidden rounded-2xl shadow-xl">
+            <Image
+              src="/images/Banner Visual.png"
+              alt="Lead Without Losing Yourself — WHO HOW DO Framework"
+              width={1200}
+              height={600}
+              className="w-full h-auto"
+            />
           </motion.div>
+
 
           <motion.div 
             {...fadeInUp}
@@ -228,13 +225,52 @@ export default function Home() {
           >
             <div className="max-w-3xl mx-auto space-y-5">
               <h3 className="font-headline-md text-2xl md:text-3xl text-primary font-semibold">
-                Your <span className="text-accent-gold">WHO</span> should inform your <span className="text-accent-gold">DO</span>.
+                Your <span className="text-[#cb847b]">WHO</span> should inform your <span className="text-[#cb847b]">DO</span>.
               </h3>
-              <p className="font-body-lg text-base md:text-lg text-on-surface-variant leading-relaxed">
+
+              {/* WHO → HOW → DO Framework */}
+              <div className="flex flex-col sm:flex-row items-center justify-center gap-0 sm:gap-0 pt-2">
+                {/* WHO */}
+                <div className="flex-1 bg-[#233659]/5 border border-[#233659]/15 rounded-2xl px-6 py-5 text-center space-y-2 w-full">
+                  <span className="font-label-md text-sm font-bold text-[#233659] uppercase tracking-widest">WHO</span>
+                  <p className="font-body-md text-xs text-on-surface-variant leading-relaxed">
+                    Values · Identity · Purpose · Strengths · Character
+                  </p>
+                </div>
+
+                {/* Arrow */}
+                <div className="flex sm:flex-col items-center justify-center px-2 py-2 sm:py-0 text-[#cb847b] flex-shrink-0">
+                  <span className="material-symbols-outlined text-xl rotate-90 sm:rotate-0">arrow_forward</span>
+                </div>
+
+                {/* HOW */}
+                <div className="flex-1 bg-[#cb847b]/8 border border-[#cb847b]/20 rounded-2xl px-6 py-5 text-center space-y-2 w-full">
+                  <span className="font-label-md text-sm font-bold text-[#cb847b] uppercase tracking-widest">HOW</span>
+                  <p className="font-body-md text-xs text-on-surface-variant leading-relaxed">
+                    Presence · Boundaries · Leadership Style
+                  </p>
+                </div>
+
+                {/* Arrow */}
+                <div className="flex sm:flex-col items-center justify-center px-2 py-2 sm:py-0 text-[#cb847b] flex-shrink-0">
+                  <span className="material-symbols-outlined text-xl rotate-90 sm:rotate-0">arrow_forward</span>
+                </div>
+
+                {/* DO */}
+                <div className="flex-1 bg-[#c28b4e]/8 border border-[#c28b4e]/20 rounded-2xl px-6 py-5 text-center space-y-2 w-full">
+                  <span className="font-label-md text-sm font-bold text-[#c28b4e] uppercase tracking-widest">DO</span>
+                  <p className="font-body-md text-xs text-on-surface-variant leading-relaxed">
+                    Leadership · Influence · Contribution · Impact
+                  </p>
+                </div>
+              </div>
+
+              <p className="font-body-lg text-base md:text-lg text-on-surface-variant leading-relaxed pt-2">
                 When leadership becomes disconnected from identity, it can become exhausting instead of sustainable. But when leaders reconnect to WHO they are, leadership becomes more grounded, authentic, and impactful.
               </p>
             </div>
           </motion.div>
+
         </div>
       </section>
 
@@ -249,7 +285,7 @@ export default function Home() {
             {...fadeInUp}
             className="max-w-2xl"
           >
-            <span className="font-label-sm text-xs text-[#C19A5B] uppercase tracking-[0.2em] font-semibold block mb-4">
+            <span className="font-label-sm text-xs text-[#cb847b] uppercase tracking-[0.2em] font-semibold block mb-4">
             Take the WHO Audit
             </span>
             <h2 className="font-headline-lg text-3xl md:text-4xl text-primary mb-6 leading-tight font-bold">
@@ -265,23 +301,23 @@ export default function Home() {
               </h4>
               <ul className="space-y-3 font-body-md text-sm text-on-surface-variant">
                 <li className="flex items-start gap-2.5">
-                  <span className="material-symbols-outlined text-accent-gold text-sm mt-0.5">check</span>
+                  <span className="material-symbols-outlined text-[#cb847b] text-sm mt-0.5">check</span>
                   How connected you are to your WHO
                 </li>
                 <li className="flex items-start gap-2.5">
-                  <span className="material-symbols-outlined text-accent-gold text-sm mt-0.5">check</span>
+                  <span className="material-symbols-outlined text-[#cb847b] text-sm mt-0.5">check</span>
                   Whether leadership has become performance-driven
                 </li>
                 <li className="flex items-start gap-2.5">
-                  <span className="material-symbols-outlined text-accent-gold text-sm mt-0.5">check</span>
+                  <span className="material-symbols-outlined text-[#cb847b] text-sm mt-0.5">check</span>
                   Signs of over-identification with role and responsibility
                 </li>
                 <li className="flex items-start gap-2.5">
-                  <span className="material-symbols-outlined text-accent-gold text-sm mt-0.5">check</span>
+                  <span className="material-symbols-outlined text-[#cb847b] text-sm mt-0.5">check</span>
                   What sustainable leadership may require from you next
                 </li>
               </ul>
-              <div className="flex items-center gap-2 mt-6 pt-4 border-t border-surface-container text-[#C19A5B]">
+              <div className="flex items-center gap-2 mt-6 pt-4 border-t border-surface-container text-[#cb847b]">
                 <span className="material-symbols-outlined text-lg">timer</span>
                 <span className="font-label-sm text-xs uppercase tracking-wider font-semibold">
                   Completion time: 2–4 minutes
@@ -291,7 +327,7 @@ export default function Home() {
 
             <button
               onClick={handleStartAudit}
-              className="bg-[#C19A5B] text-white px-10 py-5 rounded-full font-label-md text-sm hover:bg-[#a6824a] transition-all shadow-lg hover:shadow-xl cursor-pointer"
+              className="bg-[#c28b4e] text-white px-10 py-5 rounded-full font-label-md text-sm hover:bg-[#a6763e] transition-all shadow-lg hover:shadow-xl cursor-pointer"
             >
               Start the WHO Audit
             </button>
@@ -324,10 +360,10 @@ export default function Home() {
                     className="rounded-full border-2 border-accent-gold/40 object-cover"
                   />
                   <div>
-                    <p className="text-[10px] text-accent-gold uppercase tracking-widest font-semibold">Hosted by</p>
+                    <p className="text-[10px] text-[#cb847b] uppercase tracking-widest font-semibold">Hosted by</p>
                     <p className="text-primary text-sm font-semibold">Ruth Heron</p>
                   </div>
-                  <span className="ml-auto text-[10px] font-semibold text-accent-gold uppercase tracking-[0.15em] border border-accent-gold/40 rounded-full px-3 py-1">
+                  <span className="ml-auto text-[10px] font-semibold text-[#cb847b] uppercase tracking-[0.15em] border border-accent-gold/40 rounded-full px-3 py-1">
                     Monthly Event
                   </span>
                 </div>
@@ -337,7 +373,7 @@ export default function Home() {
                   <h2 className="font-display-lg-mobile text-2xl md:text-3xl text-primary font-bold leading-snug">
                     Monthly Leadership Reflection Experience
                   </h2>
-                  <p className="text-accent-gold italic font-body-lg text-base">
+                  <p className="text-[#cb847b] italic font-body-lg text-base">
                     Lead Without Losing Yourself
                   </p>
                 </div>
@@ -378,7 +414,7 @@ export default function Home() {
                 <button
                   onClick={handleJoinSession}
                   disabled={isJoining}
-                  className="w-full bg-accent-gold text-white py-4 rounded-xl font-label-md text-sm hover:bg-[#a6824a] transition-all shadow-md flex items-center justify-center gap-2 cursor-pointer disabled:opacity-60"
+                  className="w-full bg-[#c28b4e] text-white py-4 rounded-xl font-label-md text-sm hover:bg-[#a6763e] transition-all shadow-md flex items-center justify-center gap-2 cursor-pointer disabled:opacity-60"
                 >
                   <span className="material-symbols-outlined text-sm">calendar_month</span>
                   {isJoining ? "Redirecting…" : "Join the Next Session"}
@@ -393,7 +429,7 @@ export default function Home() {
       <section className="py-24 bg-surface-container-low/80 relative border-t border-surface-container/20" id="about">
         <div className="max-w-5xl mx-auto px-margin-mobile md:px-margin-desktop text-center">
           <motion.div {...fadeInUp} className="space-y-6">
-            <span className="font-label-sm text-xs text-[#C19A5B] uppercase tracking-[0.2em] font-semibold block">
+            <span className="font-label-sm text-xs text-[#cb847b] uppercase tracking-[0.2em] font-semibold block">
               About
             </span>
             <h2 className="font-display-lg-mobile md:font-display-lg text-4xl text-primary font-bold">
@@ -418,7 +454,7 @@ export default function Home() {
       <section className="py-24 bg-surface relative" id="testimonials">
         <div className="mx-auto px-margin-mobile md:px-margin-desktop max-w-7xl">
           <div className="text-center mb-16">
-            <span className="text-[#C19A5B] uppercase tracking-[0.2em] block font-label-sm text-xs font-semibold">
+            <span className="text-[#cb847b] uppercase tracking-[0.2em] block font-label-sm text-xs font-semibold">
               TESTIMONIALS
             </span>
         
@@ -442,7 +478,7 @@ export default function Home() {
                 &quot;Ruth Heron is not just a coach; she is a pillar of support and compassion. My journey with her has been nothing short of amazing. One of the standout qualities that sets her apart is her impeccable timing. It&apos;s as if she possesses a sixth sense when it comes to understanding exactly when and how to offer guidance and encouragement. Her ability to tune in to my needs and provide the right insights at the right moments has been nothing short of transformative.&quot;
               </p>
               <div className="flex items-center gap-3 pt-3 border-t border-zinc-100">
-                <div className="w-8 h-8 rounded-full bg-accent-gold/10 text-accent-gold flex items-center justify-center font-bold text-xs">
+                <div className="w-8 h-8 rounded-full bg-accent-gold/10 text-[#cb847b] flex items-center justify-center font-bold text-xs">
                   UP
                 </div>
                 <div>
@@ -481,24 +517,45 @@ export default function Home() {
         <div className="absolute inset-0 opacity-30 pointer-events-none">
           <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[600px] h-[600px] watercolor-accent-gold rounded-full blur-[120px]" />
         </div>
-        <div className="max-w-3xl mx-auto px-margin-mobile md:px-margin-desktop relative z-10 space-y-8">
+        <div className="max-w-5xl mx-auto px-margin-mobile md:px-margin-desktop relative z-10 space-y-8">
           <motion.div {...fadeInUp} className="space-y-4">
             <h2 className="font-display-lg text-3xl md:text-5xl text-primary font-bold leading-tight">
               Who are you <br />
-              <span className="italic text-[#C19A5B]">beyond your role?</span>
+              <span className="italic text-[#cb847b]">beyond your role?</span>
             </h2>
             <p className="font-body-lg text-base md:text-lg text-on-surface-variant max-w-lg mx-auto">
               Leadership should not cost you yourself. 
             </p>
           </motion.div>
 
-          <motion.div 
+          <motion.div {...fadeInUp} className="grid grid-cols-1 sm:grid-cols-2 gap-4 w-full max-w-4xl mx-auto">
+            <div className="relative overflow-hidden rounded-2xl shadow-lg w-full">
+              <Image
+                src="/images/Visual 3 for A4 or A5 Printing.png"
+                alt="Leadership should not cost you yourself"
+                width={600}
+                height={400}
+                className="w-full h-auto"
+              />
+            </div>
+            <div className="relative overflow-hidden rounded-2xl shadow-lg w-full">
+              <Image
+                src="/images/Visual 4 for A4 or A5 Printing.png"
+                alt="Your role is what you do — your impact comes from who you are"
+                width={700}
+                height={394}
+                className="w-full h-auto"
+              />
+            </div>
+          </motion.div>
+
+          <motion.div
             {...fadeInUp}
             className="flex flex-col items-center gap-6"
           >
             <button
               onClick={handleStartAudit}
-              className="bg-[#C19A5B] text-white px-10 py-5 rounded-full font-label-md text-sm hover:bg-[#a6824a] transition-all shadow-lg hover:shadow-xl cursor-pointer"
+              className="bg-[#c28b4e] text-white px-10 py-5 rounded-full font-label-md text-sm hover:bg-[#a6763e] transition-all shadow-lg hover:shadow-xl cursor-pointer"
             >
               Take the WHO Audit Now
             </button>
@@ -519,6 +576,42 @@ export default function Home() {
       <AnimatePresence>
         {isAuditOpen && (
           <WhoAuditModal isOpen={isAuditOpen} onClose={() => setIsAuditOpen(false)} />
+        )}
+      </AnimatePresence>
+
+      {/* Lightbox */}
+      <AnimatePresence>
+        {lightboxSrc && (
+          <motion.div
+            initial={{ opacity: 0 }}
+            animate={{ opacity: 1 }}
+            exit={{ opacity: 0 }}
+            onClick={() => setLightboxSrc(null)}
+            className="fixed inset-0 z-50 flex items-center justify-center bg-black/80 backdrop-blur-sm p-4 cursor-zoom-out"
+          >
+            <motion.div
+              initial={{ scale: 0.9, opacity: 0 }}
+              animate={{ scale: 1, opacity: 1 }}
+              exit={{ scale: 0.9, opacity: 0 }}
+              transition={{ type: "spring", damping: 25, stiffness: 300 }}
+              className="relative max-w-4xl w-full rounded-2xl overflow-hidden shadow-2xl"
+              onClick={(e) => e.stopPropagation()}
+            >
+              <Image
+                src={lightboxSrc}
+                alt="Full size view"
+                width={1400}
+                height={788}
+                className="w-full h-auto"
+              />
+              <button
+                onClick={() => setLightboxSrc(null)}
+                className="absolute top-3 right-3 bg-black/50 text-white rounded-full p-1 hover:bg-black/70 transition-colors"
+              >
+                <span className="material-symbols-outlined text-xl">close</span>
+              </button>
+            </motion.div>
+          </motion.div>
         )}
       </AnimatePresence>
 

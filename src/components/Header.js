@@ -36,7 +36,7 @@ export default function Header({ onStartAudit }) {
             <span className="font-display-lg text-xl md:text-2xl text-primary tracking-tight font-semibold">
               Ruth Heron
             </span>
-            <span className="font-label-sm text-[10px] uppercase tracking-[0.2em] text-accent-gold -mt-1">
+            <span className="font-label-sm text-[10px] uppercase tracking-[0.2em] text-[#cb847b] -mt-1">
              THE CAREER NAVIGATOR COACH
             </span>
           </a>
@@ -48,7 +48,7 @@ export default function Header({ onStartAudit }) {
                 <li key={link.name}>
                   <a
                     href={link.href}
-                    className="font-label-md text-sm text-on-surface-variant hover:text-accent-gold transition-colors duration-200"
+                    className="font-label-md text-sm text-on-surface-variant hover:text-[#cb847b] transition-colors duration-200"
                   >
                     {link.name}
                   </a>
@@ -57,13 +57,13 @@ export default function Header({ onStartAudit }) {
             </ul>
             <a
               href="#join-event"
-              className="border border-accent-gold text-accent-gold px-5 py-2.5 rounded-full font-label-md text-xs hover:bg-accent-gold hover:text-white transition-all shadow-sm hover:shadow-md"
+              className="border border-[#c28b4e] text-[#cb847b] px-5 py-2.5 rounded-full font-label-md text-xs hover:bg-[#c28b4e] hover:text-white transition-all shadow-sm hover:shadow-md"
             >
               Join Event
             </a>
             <button
               onClick={onStartAudit}
-              className="bg-accent-gold text-white px-5 py-2.5 rounded-full font-label-md text-xs hover:bg-[#a6824a] transition-all shadow-sm hover:shadow-md cursor-pointer"
+              className="bg-[#c28b4e] text-white px-5 py-2.5 rounded-full font-label-md text-xs hover:bg-[#a6763e] transition-all shadow-sm hover:shadow-md cursor-pointer"
             >
               Take the WHO Audit
             </button>
@@ -99,7 +99,7 @@ export default function Header({ onStartAudit }) {
                     <a
                       href={link.href}
                       onClick={() => setIsMobileMenuOpen(false)}
-                      className="font-body-md text-base text-on-surface-variant hover:text-accent-gold block py-1"
+                      className="font-body-md text-base text-on-surface-variant hover:text-[#cb847b] block py-1"
                     >
                       {link.name}
                     </a>
@@ -109,7 +109,7 @@ export default function Header({ onStartAudit }) {
               <a
                 href="#join-event"
                 onClick={() => setIsMobileMenuOpen(false)}
-                className="w-full border border-accent-gold text-accent-gold py-3 rounded-full font-label-md text-sm hover:bg-accent-gold hover:text-white transition-colors text-center block"
+                className="w-full border border-[#c28b4e] text-[#cb847b] py-3 rounded-full font-label-md text-sm hover:bg-[#c28b4e] hover:text-white transition-colors text-center block"
               >
                 Join Event
               </a>
@@ -118,7 +118,7 @@ export default function Header({ onStartAudit }) {
                   setIsMobileMenuOpen(false);
                   onStartAudit();
                 }}
-                className="w-full bg-accent-gold text-white py-3 rounded-full font-label-md text-sm hover:bg-[#a6824a] transition-colors shadow-sm text-center"
+                className="w-full bg-[#c28b4e] text-white py-3 rounded-full font-label-md text-sm hover:bg-[#a6763e] transition-colors shadow-sm text-center"
               >
                 Take the WHO Audit
               </button>

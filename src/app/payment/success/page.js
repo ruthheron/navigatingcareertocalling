@@ -28,7 +28,7 @@ export default function PaymentSuccessPage() {
           href="https://calendar.app.google/L3SjAfznoBVVFs4h9"
           target="_blank"
           rel="noopener noreferrer"
-          className="inline-flex items-center gap-2 bg-accent-gold text-white py-4 px-8 rounded-xl font-label-md text-sm hover:bg-[#a6824a] transition-all shadow-md"
+          className="inline-flex items-center gap-2 bg-[#c28b4e] text-white py-4 px-8 rounded-xl font-label-md text-sm hover:bg-[#a6763e] transition-all shadow-md"
         >
           <span className="material-symbols-outlined text-sm">calendar_month</span>
           Book Your Session

@@ -100,6 +100,17 @@ export async function POST(request) {
         `,
       });
     if (customerError) console.error("Customer email error:", customerError);
+
+    // Add to mailing list
+    const [firstName, ...rest] = customerName.trim().split(" ");
+    const { error: contactError } = await resend.contacts.create({
+      email: customerEmail,
+      firstName: firstName || undefined,
+      lastName: rest.join(" ") || undefined,
+      unsubscribed: false,
+      audienceId: process.env.RESEND_AUDIENCE_ID,
+    });
+    if (contactError) console.error("Contact error:", contactError);
   }
 
   return Response.json({ received: true });

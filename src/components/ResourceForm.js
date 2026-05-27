@@ -14,6 +14,12 @@ export default function ResourceForm() {
 
     setStatus("submitting");
 
+    fetch("/api/subscribe", {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({ name: formData.name, email: formData.email }),
+    }).catch(console.error);
+
     setTimeout(() => {
       setStatus("success");
       
@@ -29,20 +35,6 @@ export default function ResourceForm() {
 
   return (
     <div className="bg-white rounded-3xl shadow-[0_10px_50px_rgba(0,0,0,0.05)] max-w-lg w-full border border-surface-container/60 relative overflow-hidden">
-      {/* Workbook preview */}
-      <div className="relative w-full h-48 bg-surface-container-low overflow-hidden">
-        <Image
-          src="/images/Visual 1 for A4 or A5 Printing.png"
-          alt="WHO-Led Leadership Reflection Workbook"
-          fill
-          className="object-cover object-top"
-        />
-        <div className="absolute inset-0 bg-gradient-to-b from-transparent to-white/60" />
-        <span className="absolute bottom-3 left-4 text-[10px] font-semibold uppercase tracking-widest text-primary/60">
-          Free Reflection Workbook
-        </span>
-      </div>
-
       <div className="p-6 md:p-10">
       <AnimatePresence mode="wait">
         {status !== "success" ? (
@@ -70,6 +62,7 @@ export default function ResourceForm() {
               </ul>
             </div>
 
+
             <form onSubmit={handleSubmit} className="space-y-3 pt-4">
               <div>
                 <input
@@ -78,7 +71,7 @@ export default function ResourceForm() {
                   placeholder="Name"
                   value={formData.name}
                   onChange={(e) => setFormData({ ...formData, name: e.target.value })}
-                  className="w-full bg-white border border-outline-variant rounded-lg px-4 py-3 placeholder:text-outline-variant focus:outline-none focus:ring-2 focus:ring-[#C19A5B] focus:border-[#C19A5B] transition-all font-body-md text-sm text-on-surface"
+                  className="w-full bg-white border border-outline-variant rounded-lg px-4 py-3 placeholder:text-outline-variant focus:outline-none focus:ring-2 focus:ring-[#cb847b] focus:border-[#c28b4e] transition-all font-body-md text-sm text-on-surface"
                 />
               </div>
               <div>
@@ -88,14 +81,14 @@ export default function ResourceForm() {
                   placeholder="Email"
                   value={formData.email}
                   onChange={(e) => setFormData({ ...formData, email: e.target.value })}
-                  className="w-full bg-white border border-outline-variant rounded-lg px-4 py-3 placeholder:text-outline-variant focus:outline-none focus:ring-2 focus:ring-[#C19A5B] focus:border-[#C19A5B] transition-all font-body-md text-sm text-on-surface"
+                  className="w-full bg-white border border-outline-variant rounded-lg px-4 py-3 placeholder:text-outline-variant focus:outline-none focus:ring-2 focus:ring-[#cb847b] focus:border-[#c28b4e] transition-all font-body-md text-sm text-on-surface"
                 />
               </div>
 
               <button
                 type="submit"
                 disabled={status === "submitting"}
-                className="w-full bg-[#C19A5B] text-white py-3.5 rounded-lg font-label-md text-sm hover:opacity-90 transition-opacity mt-2 flex items-center justify-center gap-2 cursor-pointer disabled:opacity-50"
+                className="w-full bg-[#c28b4e] text-white py-3.5 rounded-lg font-label-md text-sm hover:opacity-90 transition-opacity mt-2 flex items-center justify-center gap-2 cursor-pointer disabled:opacity-50"
               >
                 {status === "submitting" ? (
                   <>

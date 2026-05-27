@@ -129,7 +129,7 @@ export default function WhoAuditModal({ isOpen, onClose }) {
         {/* Header */}
         <div className="p-6 border-b border-surface-container flex items-center justify-between bg-white">
           <div className="flex items-center gap-2">
-            <span className="material-symbols-outlined text-accent-gold">analytics</span>
+            <span className="material-symbols-outlined text-[#cb847b]">analytics</span>
             <span className="font-label-md text-sm font-semibold tracking-wider uppercase text-primary">
           THE WHO AUDIT
             </span>
@@ -169,7 +169,7 @@ export default function WhoAuditModal({ isOpen, onClose }) {
                 className="space-y-6 text-center"
               >
                 <div className="space-y-3">
-                  <span className="font-label-sm text-xs text-accent-gold uppercase tracking-[0.2em] font-semibold">
+                  <span className="font-label-sm text-xs text-[#cb847b] uppercase tracking-[0.2em] font-semibold">
                     THE WHO AUDIT
                   </span>
                   <h3 className="font-headline-lg text-2xl md:text-3xl text-primary font-bold leading-snug">
@@ -180,12 +180,12 @@ export default function WhoAuditModal({ isOpen, onClose }) {
                   </p>
                 </div>
                 <div className="flex items-center justify-center gap-2 text-sm text-on-surface-variant">
-                  <span className="material-symbols-outlined text-accent-gold text-base">quiz</span>
+                  <span className="material-symbols-outlined text-[#cb847b] text-base">quiz</span>
                   <span>10 questions · Scale of 1–5</span>
                 </div>
                 <button
                   onClick={() => setPhase("questions")}
-                  className="bg-accent-gold text-white py-4 px-10 rounded-xl font-label-md text-sm hover:bg-[#a6824a] transition-all shadow-md inline-flex items-center gap-2 mt-2 cursor-pointer"
+                  className="bg-[#c28b4e] text-white py-4 px-10 rounded-xl font-label-md text-sm hover:bg-[#a6763e] transition-all shadow-md inline-flex items-center gap-2 mt-2 cursor-pointer"
                 >
                   Take the WHO Audit
                   <span className="material-symbols-outlined text-sm">arrow_forward</span>
@@ -204,7 +204,7 @@ export default function WhoAuditModal({ isOpen, onClose }) {
                 className="space-y-8"
               >
                 <div className="space-y-1">
-                  <span className="font-label-sm text-xs text-accent-gold uppercase tracking-widest font-semibold">
+                  <span className="font-label-sm text-xs text-[#cb847b] uppercase tracking-widest font-semibold">
                     Question {currentQuestion + 1} of {QUESTIONS.length}
                   </span>
                   <h3 className="font-headline-md text-xl md:text-2xl text-primary font-medium leading-snug pt-1">
@@ -224,7 +224,7 @@ export default function WhoAuditModal({ isOpen, onClose }) {
                         onClick={() => handleSelectScore(val)}
                         className="flex-1 py-5 flex items-center justify-center rounded-2xl border border-outline-variant/30 hover:border-accent-gold hover:bg-accent-gold/5 transition-all group cursor-pointer"
                       >
-                        <span className="text-lg md:text-xl font-semibold text-on-surface-variant group-hover:text-accent-gold transition-colors">
+                        <span className="text-lg md:text-xl font-semibold text-on-surface-variant group-hover:text-[#cb847b] transition-colors">
                           {val}
                         </span>
                       </button>
@@ -254,7 +254,7 @@ export default function WhoAuditModal({ isOpen, onClose }) {
                 className="space-y-6"
               >
                 <div className="text-center space-y-2">
-                  <span className="font-label-sm text-xs text-accent-gold uppercase tracking-[0.2em] font-semibold">
+                  <span className="font-label-sm text-xs text-[#cb847b] uppercase tracking-[0.2em] font-semibold">
                     Your WHO Audit Result
                   </span>
                   <h3 className="font-headline-lg text-2xl md:text-3xl text-primary font-bold">
@@ -267,7 +267,7 @@ export default function WhoAuditModal({ isOpen, onClose }) {
                     {diagnosis.description}
                   </p>
                   <div className="border-t border-outline-variant/20 pt-4 space-y-2">
-                    <h4 className="font-label-md text-xs font-semibold text-accent-gold uppercase tracking-wider">
+                    <h4 className="font-label-md text-xs font-semibold text-[#cb847b] uppercase tracking-wider">
                       Reflection:
                     </h4>
                     <p className="font-body-md text-sm md:text-base text-primary leading-relaxed italic">
@@ -292,7 +292,7 @@ pressure.
                   <button
                     onClick={handleJoinExperience}
                     disabled={isRedirecting}
-                    className="w-full flex items-center justify-center gap-2 bg-accent-gold text-white py-4 px-8 rounded-2xl font-label-md text-base hover:bg-accent-gold/90 transition-all shadow-md mt-2 disabled:opacity-60 cursor-pointer"
+                    className="w-full flex items-center justify-center gap-2 bg-[#c28b4e] text-white py-4 px-8 rounded-2xl font-label-md text-base hover:bg-[#a6763e] transition-all shadow-md mt-2 disabled:opacity-60 cursor-pointer"
                   >
                     {isRedirecting ? (
                       <>
