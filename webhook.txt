@@ -13,3 +13,4 @@ From then on, every completed payment triggers Stripe to POST to your live URL, 
 Card: 4242 4242 4242 4242
 Expiry: any future date
 CVC: any 3 digits
+test
