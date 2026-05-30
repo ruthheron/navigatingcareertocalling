@@ -16,7 +16,8 @@
       "PowerShell(cd \"d:\\\\Dev Projects\\\\lead-without-losing-yourself\"; $env:NODE_EXTRA_CA_CERTS = \"\"; npm install stripe --legacy-peer-deps 2>&1)",
       "Bash(npx next *)",
       "Bash(npx eslint *)",
-      "Bash(grep -v \"className\\\\|href\\\\|style\\\\|import\\\\|const\\\\|let\\\\|var\\\\|=>\\\\|//\\\\|{'\\\\\\\\|onClick\\\\|onChange\\\\|submit\\\\|aria\\\\|key=\")"
+      "Bash(grep -v \"className\\\\|href\\\\|style\\\\|import\\\\|const\\\\|let\\\\|var\\\\|=>\\\\|//\\\\|{'\\\\\\\\|onClick\\\\|onChange\\\\|submit\\\\|aria\\\\|key=\")",
+      "Bash(git config *)"
     ]
   }
 }

@@ -26,7 +26,7 @@ export default function ResourceForm() {
       // Programmatically trigger download of the local file
       const link = document.createElement("a");
       link.href = "/images/Separate Your WHO from Your Do - Workbook.pdf";
-      link.download = "Ruth_Heron_Reflection_Pack.pdf";
+      link.download = "Separate Your WHO from Your Do - Workbook.pdf";
       document.body.appendChild(link);
       link.click();
       document.body.removeChild(link);
@@ -127,7 +127,7 @@ export default function ResourceForm() {
             <div className="pt-4 flex flex-col gap-3">
               <a
                 href="/images/Separate Your WHO from Your Do - Workbook.pdf"
-                download="Ruth_Heron_Reflection_Pack.pdf"
+                download="Separate Your WHO from Your Do - Workbook.pdf"
                 className="w-full bg-[#5a7d83] text-white py-3 rounded-lg font-label-md text-sm hover:opacity-90 transition-opacity inline-flex items-center justify-center gap-2"
               >
                 <span className="material-symbols-outlined text-sm">download</span>

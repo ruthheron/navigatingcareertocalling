@@ -17,7 +17,7 @@ export async function POST(request) {
           currency: "gbp",
           unit_amount: 2700, // £27.00
           product_data: {
-            name: "Monthly Leadership Experience",
+            name: "Leadership Reflection Experience",
             description: "Lead Without Losing Yourself — monthly reflection experience",
           },
         },

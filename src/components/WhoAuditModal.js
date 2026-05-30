@@ -282,10 +282,10 @@ export default function WhoAuditModal({ isOpen, onClose }) {
                     If this audit resonated with you
                   </p>
                   <h4 className=" text-lg md:text-xl text-primary font-semibold leading-snug">
-                    Join the Monthly Leadership Experience - Lead Without Losing Yourself 
+                    Join our next Leadership Reflection Experience - Lead Without Losing Yourself 
                   </h4>
                   <p className="font-body-md text-sm text-on-surface-variant leading-relaxed max-w-lg mx-auto">
-             A Monthly Leadership Reflection Experience - For leaders who want to reconnect with identity,
+               For leaders who want to reconnect with identity,
 purpose, and sustainable leadership without losing themselves underneath performance and
 pressure.
                   </p>
@@ -305,13 +305,23 @@ pressure.
                     ) : (
                       <>
                         <span className="material-symbols-outlined text-sm">lock</span>
-                        Join the Experience — £27
+                        Join the Event
                       </>
                     )}
                   </button>
                   {paymentError && (
                     <p className="text-xs text-error mt-2">{paymentError}</p>
                   )}
+
+                    <a
+                  href="https://calendly.com/rdheron2013/30min"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="w-full inline-flex items-center justify-center gap-2 bg-[#c28b4e] text-white py-3.5 rounded-xl font-label-md text-sm hover:bg-[#a6763e] transition-all shadow-md"
+                >
+                  <span className="material-symbols-outlined text-sm">event</span>
+                  Schedule a FREE Consultation
+                </a>
                 </div>
 
                 <button
@@ -320,6 +330,8 @@ pressure.
                 >
                   Retake the Audit
                 </button>
+
+              
               </motion.div>
             )}
 

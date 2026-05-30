@@ -4,31 +4,16 @@ import { useState } from "react";
 import Image from "next/image";
 import { motion, AnimatePresence } from "framer-motion";
 import WhoAuditModal from "../components/WhoAuditModal";
-import ResourceForm from "../components/ResourceForm";
 import Header from "../components/Header";
 
 export default function Home() {
   const [isAuditOpen, setIsAuditOpen] = useState(false);
-  const [isJoining, setIsJoining] = useState(false);
   const [lightboxSrc, setLightboxSrc] = useState(null);
+  const [reflectionForm, setReflectionForm] = useState({ name: "", email: "" });
+  const [reflectionStatus, setReflectionStatus] = useState("idle"); // idle | submitting | success
 
   const handleStartAudit = () => {
     setIsAuditOpen(true);
-  };
-
-  const handleJoinSession = async () => {
-    setIsJoining(true);
-    try {
-      const res = await fetch("/api/checkout", {
-        method: "POST",
-        headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({}),
-      });
-      const data = await res.json();
-      if (data.url) window.location.href = data.url;
-    } catch {
-      setIsJoining(false);
-    }
   };
 
   // Shared scroll animations
@@ -139,7 +124,7 @@ export default function Home() {
                   href="#join-event"
                   className="w-full sm:w-auto inline-flex items-center justify-center px-8 py-4 bg-surface glass-panel text-primary font-label-md text-sm hover:bg-surface-variant transition-colors border !border-[#c28b4e] rounded-full text-center whitespace-nowrap"
                 >
-                  Join the Monthly Experience
+                Join Event
                 </a>
               </div>
               <a
@@ -338,90 +323,125 @@ export default function Home() {
       {/* Free Resource & Event Section */}
       <section className="py-24 bg-surface relative" id="resources">
         <div className="max-w-container-max mx-auto px-margin-mobile md:px-margin-desktop">
-          <div className="grid lg:grid-cols-2 gap-10 lg:gap-16 items-start">
-            {/* Left Column: Resource Form */}
-            <motion.div 
-              {...fadeInUp}
-              className="flex justify-center lg:justify-end"
-            >
-              <ResourceForm />
-            </motion.div>
-
-            {/* Right Column: Monthly Event Card */}
-            <motion.div {...fadeInUp}>
-              <div id="join-event" className="bg-white rounded-3xl p-8 md:p-10 space-y-7 shadow-sm border-l-4 border-accent-gold border border-outline-variant/20">
-                {/* Host row */}
-                <div className="flex items-center gap-3">
-                  <Image
-                    src="/images/Avatar - Ruth Heron.png"
-                    alt="Ruth Heron"
-                    width={48}
-                    height={48}
-                    className="rounded-full border-2 border-accent-gold/40 object-cover"
-                  />
-                  <div>
-                    <p className="text-[10px] text-[#cb847b] uppercase tracking-widest font-semibold">Hosted by</p>
-                    <p className="text-primary text-sm font-semibold">Ruth Heron</p>
-                  </div>
-                  <span className="ml-auto text-[10px] font-semibold text-[#cb847b] uppercase tracking-[0.15em] border border-accent-gold/40 rounded-full px-3 py-1">
-                    Monthly Event
-                  </span>
+          <motion.div {...fadeInUp} className="max-w-2xl mx-auto">
+            <div id="join-event" className="bg-white rounded-3xl p-8 md:p-10 space-y-7 shadow-sm border-l-4 border-accent-gold border border-outline-variant/20">
+              {/* Host row */}
+              <div className="flex items-center gap-3">
+                <Image
+                  src="/images/Avatar - Ruth Heron.png"
+                  alt="Ruth Heron"
+                  width={48}
+                  height={48}
+                  className="rounded-full border-2 border-accent-gold/40 object-cover"
+                />
+                <div>
+                  <p className="text-[10px] text-[#cb847b] uppercase tracking-widest font-semibold">Hosted by</p>
+                  <p className="text-primary text-sm font-semibold">Ruth Heron</p>
                 </div>
-
-                {/* Headline */}
-                <div className="space-y-1">
-                  <h2 className="font-display-lg-mobile text-2xl md:text-3xl text-primary font-bold leading-snug">
-                    Monthly Leadership Reflection Experience
-                  </h2>
-                  <p className="text-[#cb847b] italic font-body-lg text-base">
-                    Lead Without Losing Yourself
-                  </p>
-                </div>
-
-                {/* Description */}
-                <div className="space-y-3">
-                  <p className="font-body-md text-sm text-on-surface-variant">
-                    A reflective leadership experience designed to help leaders:
-                  </p>
-                  <ul className="space-y-2">
-                    {[
-                      "Reconnect with identity",
-                      "Reflect intentionally",
-                      "Strengthen sustainable leadership practices",
-                      "Lead authentically without losing themselves",
-                    ].map((item) => (
-                      <li key={item} className="flex items-center gap-2.5 text-sm text-on-surface-variant font-body-md">
-                        <span className="w-1.5 h-1.5 rounded-full bg-accent-gold flex-shrink-0" />
-                        {item}
-                      </li>
-                    ))}
-                  </ul>
-                </div>
-
-                {/* Price + delivery */}
-                <div className="flex items-end justify-between border-t border-outline-variant/20 pt-6">
-                  <div>
-                    <p className="text-on-surface-variant/60 text-[10px] uppercase tracking-wider mb-0.5">Investment</p>
-                    <p className="text-primary font-bold text-2xl">£27 <span className="text-sm font-normal text-on-surface-variant/50">/ session</span></p>
-                  </div>
-                  <div className="text-right">
-                    {/* <p className="text-on-surface-variant/60 text-[10px] uppercase tracking-wider mb-0.5">Format</p> */}
-                    <p className="text-on-surface-variant text-xs font-semibold">Delivered Monthly Online</p>
-                  </div>
-                </div>
-
-                {/* CTA */}
-                <button
-                  onClick={handleJoinSession}
-                  disabled={isJoining}
-                  className="w-full bg-[#c28b4e] text-white py-4 rounded-xl font-label-md text-sm hover:bg-[#a6763e] transition-all shadow-md flex items-center justify-center gap-2 cursor-pointer disabled:opacity-60"
-                >
-                  <span className="material-symbols-outlined text-sm">calendar_month</span>
-                  {isJoining ? "Redirecting…" : "Join the Next Session"}
-                </button>
+                <span className="ml-auto text-[10px] font-semibold text-[#cb847b] uppercase tracking-[0.15em] border border-accent-gold/40 rounded-full px-3 py-1">
+                  Event
+                </span>
               </div>
-            </motion.div>
-          </div>
+
+              {/* Headline */}
+              <div className="space-y-1">
+                <h2 className="font-display-lg-mobile text-2xl md:text-3xl text-primary font-bold leading-snug">
+                  Leadership Reflection Experience
+                </h2>
+                <p className="text-[#cb847b] italic font-body-lg text-base">
+                  Lead Without Losing Yourself
+                </p>
+              </div>
+
+              {/* Description */}
+              <div className="space-y-3">
+                <p className="font-body-md text-sm text-on-surface-variant">
+                  A reflective leadership experience designed to help leaders:
+                </p>
+                <ul className="space-y-2">
+                  {[
+                    "Reconnect with identity",
+                    "Reflect intentionally",
+                    "Strengthen sustainable leadership practices",
+                    "Lead authentically without losing themselves",
+                  ].map((item) => (
+                    <li key={item} className="flex items-center gap-2.5 text-sm text-on-surface-variant font-body-md">
+                      <span className="w-1.5 h-1.5 rounded-full bg-accent-gold flex-shrink-0" />
+                      {item}
+                    </li>
+                  ))}
+                </ul>
+              </div>
+
+              {/* Reflection Pack form */}
+              <div className="border-t border-outline-variant/20 pt-6 space-y-3">
+                <p className="font-label-sm text-xs text-on-surface-variant uppercase tracking-wider font-semibold">
+                  Register here
+                </p>
+                <p className="font-body-md text-sm text-on-surface-variant">
+                  Enter your details below to get access to the next session — you&apos;ll also receive my <span className="font-semibold text-primary">free reflection workbook</span>.
+                </p>
+                {reflectionStatus === "success" ? (
+                  <div className="text-center py-4 space-y-2">
+                    <span className="material-symbols-outlined text-3xl text-[#5a7d83]">check_circle</span>
+                    <p className="font-body-md text-sm text-on-surface-variant">
+                      Thanks, {reflectionForm.name}! Your workbook is downloading. See you at the session.
+                    </p>
+                  </div>
+                ) : (
+                  <form
+                    onSubmit={async (e) => {
+                      e.preventDefault();
+                      if (!reflectionForm.name || !reflectionForm.email) return;
+                      setReflectionStatus("submitting");
+                      fetch("/api/subscribe", {
+                        method: "POST",
+                        headers: { "Content-Type": "application/json" },
+                        body: JSON.stringify({ name: reflectionForm.name, email: reflectionForm.email }),
+                      }).catch(console.error);
+                      try {
+                        const res = await fetch("/api/checkout", {
+                          method: "POST",
+                          headers: { "Content-Type": "application/json" },
+                          body: JSON.stringify({ name: reflectionForm.name, email: reflectionForm.email }),
+                        });
+                        const data = await res.json();
+                        if (data.url) window.location.href = data.url;
+                      } catch {
+                        setReflectionStatus("idle");
+                      }
+                    }}
+                    className="space-y-3"
+                  >
+                    <input
+                      required
+                      type="text"
+                      placeholder="Name"
+                      value={reflectionForm.name}
+                      onChange={(e) => setReflectionForm({ ...reflectionForm, name: e.target.value })}
+                      className="w-full bg-white border border-outline-variant rounded-lg px-4 py-3 placeholder:text-outline-variant focus:outline-none focus:ring-2 focus:ring-[#cb847b] focus:border-[#c28b4e] transition-all font-body-md text-sm text-on-surface"
+                    />
+                    <input
+                      required
+                      type="email"
+                      placeholder="Email"
+                      value={reflectionForm.email}
+                      onChange={(e) => setReflectionForm({ ...reflectionForm, email: e.target.value })}
+                      className="w-full bg-white border border-outline-variant rounded-lg px-4 py-3 placeholder:text-outline-variant focus:outline-none focus:ring-2 focus:ring-[#cb847b] focus:border-[#c28b4e] transition-all font-body-md text-sm text-on-surface"
+                    />
+                    <button
+                      type="submit"
+                      disabled={reflectionStatus === "submitting"}
+                      className="w-full bg-[#c28b4e] text-white py-4 rounded-xl font-label-md text-sm hover:bg-[#a6763e] transition-all shadow-md flex items-center justify-center gap-2 cursor-pointer disabled:opacity-60"
+                    >
+                      <span className="material-symbols-outlined text-sm">calendar_month</span>
+                      {reflectionStatus === "submitting" ? "Registering…" : "Join the Event"}
+                    </button>
+                  </form>
+                )}
+              </div>
+            </div>
+          </motion.div>
         </div>
       </section>
 

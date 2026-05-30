@@ -1,10 +1,12 @@
 import Stripe from "stripe";
 import { Resend } from "resend";
+import { readFileSync } from "fs";
+import { join } from "path";
 
 const stripe = new Stripe(process.env.STRIPE_SECRET_KEY);
 const resend = new Resend(process.env.RESEND_API_KEY);
 
-const CALENDAR_LINK = "https://calendar.app.google/L3SjAfznoBVVFs4h9";
+const CALENDAR_LINK = "https://calendar.app.google/QeM7fF7LtEeVZ3iE9";
 
 export async function POST(request) {
   const body = await request.text();
@@ -46,7 +48,7 @@ export async function POST(request) {
             <tr><td style="padding: 8px 0; color: #424846; width: 140px;">Name</td><td style="padding: 8px 0; font-weight: bold;">${customerName}</td></tr>
             <tr><td style="padding: 8px 0; color: #424846;">Email</td><td style="padding: 8px 0;"><a href="mailto:${customerEmail}">${customerEmail}</a></td></tr>
             <tr><td style="padding: 8px 0; color: #424846;">Amount</td><td style="padding: 8px 0; font-weight: bold;">${amount}</td></tr>
-            <tr><td style="padding: 8px 0; color: #424846;">Product</td><td style="padding: 8px 0;">Monthly Leadership Experience</td></tr>
+            <tr><td style="padding: 8px 0; color: #424846;">Product</td><td style="padding: 8px 0;">Leadership Reflection Experience</td></tr>
             <tr><td style="padding: 8px 0; color: #424846;">Paid at</td><td style="padding: 8px 0;">${paidAt}</td></tr>
             <tr><td style="padding: 8px 0; color: #424846;">Session ID</td><td style="padding: 8px 0; font-size: 12px; color: #737876;">${session.id}</td></tr>
           </table>
@@ -56,10 +58,19 @@ export async function POST(request) {
     if (ruthError) console.error("Ruth email error:", ruthError);
 
     // Confirm to customer
+    const workbookPath = join(process.cwd(), "public", "images", "Separate Your WHO from Your Do - Workbook.pdf");
+    const workbookContent = readFileSync(workbookPath);
+
     const { error: customerError } = await resend.emails.send({
         from: process.env.RESEND_FROM_EMAIL,
         to: customerEmail,
         subject: "You're in — Lead Without Losing Yourself",
+        attachments: [
+          {
+            filename: "Separate Your WHO from Your Do - Workbook.pdf",
+            content: workbookContent,
+          },
+        ],
         html: `
           <div style="font-family: Georgia, serif; max-width: 560px; margin: 0 auto; color: #1b1c1b; line-height: 1.7;">
             <h1 style="color: #03100d; font-size: 28px; margin-bottom: 4px;">
@@ -71,19 +82,19 @@ export async function POST(request) {
             <p>
               Your payment of <strong>${amount}</strong> is confirmed. We're looking
               forward to having you join the
-              <strong>Monthly Leadership Reflection Experience</strong>.
+              <strong>Leadership Reflection Experience</strong>.
             </p>
-            <p>Use the link below to book your session:</p>
+            <p>Your free reflection workbook is attached to this email. Use the link below to join the session:</p>
             <p style="text-align: center; margin: 32px 0;">
               <a href="${CALENDAR_LINK}"
                  style="background: #C19A5B; color: white; padding: 14px 32px;
                         border-radius: 8px; text-decoration: none; font-family: Arial, sans-serif;
                         font-weight: bold; font-size: 15px; display: inline-block;">
-                Book Your Session
+                Event Link
               </a>
             </p>
             <p style="color: #424846; font-size: 14px; font-family: Arial, sans-serif;">
-              This is a monthly reflective space designed to help leaders reconnect
+              This is reflective event designed to help leaders reconnect
               with identity, purpose, and sustainable leadership — without losing
               themselves underneath performance and pressure.
             </p>
