@@ -69,6 +69,17 @@ export async function POST(request) {
     return Response.json({ error: "Failed to send email." }, { status: 500 });
   }
 
+  // Save to Resend audience
+  const [firstName, ...rest] = name.trim().split(" ");
+  const { error: audienceError } = await resend.contacts.create({
+    email,
+    firstName: firstName || undefined,
+    lastName: rest.join(" ") || undefined,
+    unsubscribed: false,
+    audienceId: process.env.RESEND_AUDIENCE_ID,
+  });
+  if (audienceError) console.error("Audience error:", audienceError);
+
   // Notify Ruth
   const { error: notifyError } = await resend.emails.send({
     from: process.env.RESEND_FROM_EMAIL,
