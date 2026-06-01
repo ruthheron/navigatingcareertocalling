@@ -51,7 +51,7 @@ export default function PaymentSuccessPage() {
 
         {/* Sub copy */}
         <p className="font-body-md text-xs text-on-surface-variant/60 leading-relaxed max-w-xs mx-auto">
-          Lead Without Losing Yourself — a monthly reflection experience for leaders reconnecting with identity, purpose, and sustainable leadership.
+          Lead Without Losing Yourself — a reflection experience for leaders reconnecting with identity, purpose, and sustainable leadership.
         </p>
 
         <Link

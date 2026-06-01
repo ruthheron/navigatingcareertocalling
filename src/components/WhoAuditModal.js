@@ -48,8 +48,9 @@ export default function WhoAuditModal({ isOpen, onClose }) {
   const [phase, setPhase] = useState("intro"); // intro | questions | results
   const [currentQuestion, setCurrentQuestion] = useState(0);
   const [answers, setAnswers] = useState([]);
-  const [isRedirecting, setIsRedirecting] = useState(false);
   const [paymentError, setPaymentError] = useState("");
+  const [auditForm, setAuditForm] = useState({ name: "", email: "" });
+  const [auditFormStatus, setAuditFormStatus] = useState("idle"); // idle | submitting
 
   if (!isOpen) return null;
 
@@ -79,27 +80,11 @@ export default function WhoAuditModal({ isOpen, onClose }) {
     setCurrentQuestion(0);
     setAnswers([]);
     setPaymentError("");
+    setAuditForm({ name: "", email: "" });
+    setAuditFormStatus("idle");
   };
 
-  const handleJoinExperience = async () => {
-    setIsRedirecting(true);
-    setPaymentError("");
-    try {
-      const res = await fetch("/api/checkout", {
-        method: "POST",
-        headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({}),
-      });
-      const data = await res.json();
-      if (!res.ok || !data.url) throw new Error(data.error || "Could not start checkout.");
-      window.location.href = data.url;
-    } catch (err) {
-      setPaymentError("Something went wrong. Please try again.");
-      setIsRedirecting(false);
-    }
-  };
-
-  const totalScore = answers.reduce((sum, s) => sum + s, 0);
+const totalScore = answers.reduce((sum, s) => sum + s, 0);
   const diagnosis = getDiagnosis(totalScore);
 
   const progressPct =
@@ -289,28 +274,95 @@ export default function WhoAuditModal({ isOpen, onClose }) {
 purpose, and sustainable leadership without losing themselves underneath performance and
 pressure.
                   </p>
-                  <button
-                    onClick={handleJoinExperience}
-                    disabled={isRedirecting}
-                    className="w-full flex items-center justify-center gap-2 bg-[#c28b4e] text-white py-4 px-8 rounded-2xl font-label-md text-base hover:bg-[#a6763e] transition-all shadow-md mt-2 disabled:opacity-60 cursor-pointer"
+                  {auditFormStatus === "success" ? (
+                    <div className="text-center py-2 space-y-3">
+                      <span className="material-symbols-outlined text-3xl text-[#5a7d83]">check_circle</span>
+                      <p className="font-body-md text-sm text-on-surface-variant">
+                        You&apos;re registered for the Leadership Reflection Experience. The event link has been emailed to you — or use the button below to join the next session.
+                      </p>
+                      <div className="flex flex-col items-center gap-3">
+                        <a
+                          href="https://calendar.app.google/QeM7fF7LtEeVZ3iE9"
+                          target="_blank"
+                          rel="noopener noreferrer"
+                          className="inline-flex items-center gap-2 bg-[#c28b4e] text-white py-3 px-6 rounded-xl font-label-md text-sm hover:bg-[#a6763e] transition-all shadow-md"
+                        >
+                          <span className="material-symbols-outlined text-sm">calendar_month</span>
+                          Event Link
+                        </a>
+                        <a
+                          href="/images/Separate Your WHO from Your Do - Workbook.pdf"
+                          download="Separate Your WHO from Your Do - Workbook.pdf"
+                          className="inline-flex items-center gap-1.5 text-[#c28b4e] font-label-md text-sm hover:underline"
+                        >
+                          <span className="material-symbols-outlined text-sm">download</span>
+                          Download Reflection Workbook
+                        </a>
+                      </div>
+                    </div>
+                  ) : (
+                  <>
+                  <p className="font-body-md text-sm text-on-surface-variant">
+                    Enter your details to join — you&apos;ll also receive my <span className="font-semibold text-primary">free reflection workbook</span>.
+                  </p>
+                  <form
+                    onSubmit={async (e) => {
+                      e.preventDefault();
+                      if (!auditForm.name || !auditForm.email) return;
+                      setAuditFormStatus("submitting");
+                      setPaymentError("");
+                      fetch("/api/subscribe", {
+                        method: "POST",
+                        headers: { "Content-Type": "application/json" },
+                        body: JSON.stringify({ name: auditForm.name, email: auditForm.email }),
+                      }).catch(console.error);
+                      // STRIPE: re-enable to add paywall
+                      // const res = await fetch("/api/checkout", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ name: auditForm.name, email: auditForm.email }) });
+                      // const data = await res.json();
+                      // if (!res.ok || !data.url) throw new Error(data.error || "Could not start checkout.");
+                      // window.location.href = data.url;
+                      try {
+                        await fetch("/api/register", {
+                          method: "POST",
+                          headers: { "Content-Type": "application/json" },
+                          body: JSON.stringify({ name: auditForm.name, email: auditForm.email }),
+                        });
+                      } catch {
+                        // non-fatal
+                      }
+                      setAuditFormStatus("success");
+                    }}
+                    className="space-y-3 text-left"
                   >
-                    {isRedirecting ? (
-                      <>
-                        <svg className="animate-spin h-4 w-4 text-white" fill="none" viewBox="0 0 24 24">
-                          <circle className="opacity-25" cx="12" cy="12" r="10" stroke="currentColor" strokeWidth="4" />
-                          <path className="opacity-75" fill="currentColor" d="M4 12a8 8 0 018-8V0C5.373 0 0 5.373 0 12h4zm2 5.291A7.962 7.962 0 014 12H0c0 3.042 1.135 5.824 3 7.938l3-2.647z" />
-                        </svg>
-                        Redirecting to payment…
-                      </>
-                    ) : (
-                      <>
-                        <span className="material-symbols-outlined text-sm">lock</span>
-                        Join the Event
-                      </>
+                    <input
+                      required
+                      type="text"
+                      placeholder="Name"
+                      value={auditForm.name}
+                      onChange={(e) => setAuditForm({ ...auditForm, name: e.target.value })}
+                      className="w-full bg-white border border-outline-variant rounded-lg px-4 py-3 placeholder:text-outline-variant focus:outline-none focus:ring-2 focus:ring-[#cb847b] focus:border-[#c28b4e] transition-all font-body-md text-sm text-on-surface"
+                    />
+                    <input
+                      required
+                      type="email"
+                      placeholder="Email"
+                      value={auditForm.email}
+                      onChange={(e) => setAuditForm({ ...auditForm, email: e.target.value })}
+                      className="w-full bg-white border border-outline-variant rounded-lg px-4 py-3 placeholder:text-outline-variant focus:outline-none focus:ring-2 focus:ring-[#cb847b] focus:border-[#c28b4e] transition-all font-body-md text-sm text-on-surface"
+                    />
+                    <button
+                      type="submit"
+                      disabled={auditFormStatus === "submitting"}
+                      className="w-full flex items-center justify-center gap-2 bg-[#c28b4e] text-white py-4 px-8 rounded-2xl font-label-md text-base hover:bg-[#a6763e] transition-all shadow-md disabled:opacity-60 cursor-pointer"
+                    >
+                      <span className="material-symbols-outlined text-sm">calendar_month</span>
+                      {auditFormStatus === "submitting" ? "Registering…" : "Join the Next Session"}
+                    </button>
+                    {paymentError && (
+                      <p className="text-xs text-red-500 text-center">{paymentError}</p>
                     )}
-                  </button>
-                  {paymentError && (
-                    <p className="text-xs text-error mt-2">{paymentError}</p>
+                  </form>
+                  </>
                   )}
 
                     <a

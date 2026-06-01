@@ -80,9 +80,7 @@ export async function POST(request) {
               Lead Without Losing Yourself
             </p>
             <p>
-              Your payment of <strong>${amount}</strong> is confirmed. We're looking
-              forward to having you join the
-              <strong>Leadership Reflection Experience</strong>.
+              Your payment of <strong>${amount}</strong> is confirmed. 
             </p>
             <p>Your free reflection workbook is attached to this email. Use the link below to join the session:</p>
             <p style="text-align: center; margin: 32px 0;">

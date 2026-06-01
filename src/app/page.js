@@ -131,7 +131,7 @@ export default function Home() {
                 href="#resources"
                 className="inline-flex items-center gap-2 text-[#cb847b] font-label-md text-sm hover:underline"
               >
-                Download Reflection Pack
+                Get Reflection Workbook
                 <span className="material-symbols-outlined text-sm">
                   download
                 </span>
@@ -152,6 +152,7 @@ export default function Home() {
                 alt="Ruth Heron Portrait"
                 fill
                 priority
+                sizes="(max-width: 640px) 224px, (max-width: 768px) 288px, 384px"
                 className="object-cover object-top"
               />
             </div>
@@ -382,11 +383,30 @@ export default function Home() {
                   Enter your details below to get access to the next session — you&apos;ll also receive my <span className="font-semibold text-primary">free reflection workbook</span>.
                 </p>
                 {reflectionStatus === "success" ? (
-                  <div className="text-center py-4 space-y-2">
+                  <div className="text-center py-4 space-y-4">
                     <span className="material-symbols-outlined text-3xl text-[#5a7d83]">check_circle</span>
                     <p className="font-body-md text-sm text-on-surface-variant">
-                      Thanks, {reflectionForm.name}! Your workbook is downloading. See you at the session.
+                      You&apos;re registered for the Leadership Reflection Experience. The event link has been emailed to you — or use the button below to join the next session.
                     </p>
+                    <div className="flex flex-col items-center gap-3">
+                      <a
+                        href="https://calendar.app.google/QeM7fF7LtEeVZ3iE9"
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        className="inline-flex items-center gap-2 bg-[#c28b4e] text-white py-3 px-6 rounded-xl font-label-md text-sm hover:bg-[#a6763e] transition-all shadow-md"
+                      >
+                        <span className="material-symbols-outlined text-sm">calendar_month</span>
+                        Event Link
+                      </a>
+                      <a
+                        href="/images/Separate Your WHO from Your Do - Workbook.pdf"
+                        download="Separate Your WHO from Your Do - Workbook.pdf"
+                        className="inline-flex items-center gap-1.5 text-[#c28b4e] font-label-md text-sm hover:underline"
+                      >
+                        <span className="material-symbols-outlined text-sm">download</span>
+                        Download Reflection Workbook
+                      </a>
+                    </div>
                   </div>
                 ) : (
                   <form
@@ -399,17 +419,20 @@ export default function Home() {
                         headers: { "Content-Type": "application/json" },
                         body: JSON.stringify({ name: reflectionForm.name, email: reflectionForm.email }),
                       }).catch(console.error);
+                      // STRIPE: re-enable to add paywall
+                      // const res = await fetch("/api/checkout", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ name: reflectionForm.name, email: reflectionForm.email }) });
+                      // const data = await res.json();
+                      // if (data.url) window.location.href = data.url;
                       try {
-                        const res = await fetch("/api/checkout", {
+                        await fetch("/api/register", {
                           method: "POST",
                           headers: { "Content-Type": "application/json" },
                           body: JSON.stringify({ name: reflectionForm.name, email: reflectionForm.email }),
                         });
-                        const data = await res.json();
-                        if (data.url) window.location.href = data.url;
                       } catch {
-                        setReflectionStatus("idle");
+                        // non-fatal — registration email failed but we still show success
                       }
+                      setReflectionStatus("success");
                     }}
                     className="space-y-3"
                   >
