@@ -69,5 +69,25 @@ export async function POST(request) {
     return Response.json({ error: "Failed to send email." }, { status: 500 });
   }
 
+  // Notify Ruth
+  const { error: notifyError } = await resend.emails.send({
+    from: process.env.RESEND_FROM_EMAIL,
+    to: process.env.NOTIFICATION_EMAIL,
+    subject: `New Registration — ${name}`,
+    html: `
+      <div style="font-family: Arial, sans-serif; max-width: 560px; margin: 0 auto; color: #1b1c1b;">
+        <h2 style="color: #03100d; border-bottom: 2px solid #C19A5B; padding-bottom: 8px;">
+          New Event Registration
+        </h2>
+        <table style="width: 100%; border-collapse: collapse; margin-top: 16px;">
+          <tr><td style="padding: 8px 0; color: #424846; width: 140px;">Name</td><td style="padding: 8px 0; font-weight: bold;">${name}</td></tr>
+          <tr><td style="padding: 8px 0; color: #424846;">Email</td><td style="padding: 8px 0;"><a href="mailto:${email}">${email}</a></td></tr>
+          <tr><td style="padding: 8px 0; color: #424846;">Event</td><td style="padding: 8px 0;">Leadership Reflection Experience</td></tr>
+        </table>
+      </div>
+    `,
+  });
+  if (notifyError) console.error("Notification email error:", notifyError);
+
   return Response.json({ ok: true });
 }
