@@ -95,18 +95,20 @@ export default function Home() {
             <p className="font-body-lg text-lg text-on-surface-variant max-w-xl mx-auto md:mx-0 leading-relaxed">
              Helping leaders reconnect with who they are beyond performance, pressure, responsibility, and expectation so they can lead effectively and sustainably without becoming disconnected from themselves.
             </p>
-            <div className="font-body-md text-sm text-on-surface-variant max-w-xl mx-auto md:mx-0 space-y-2">
+            <div className="font-body-md text-sm text-on-surface-variant max-w-xl mx-auto md:mx-0 space-y-2 text-left">
               <p className="font-semibold text-primary text-xs uppercase tracking-wider">For leaders who want to:</p>
               <ul className="space-y-1.5">
                 {[
+                   "Lead sustainably",
                   "Reconnect to identity",
-                  "Lead sustainably",
-                  "Stop over-performing",
+                 
+                 
                   "Strengthen boundaries",
                   "Lead from authenticity rather than pressure",
+                   "learn how to perform excellently without the burn-out",
                 ].map((item) => (
-                  <li key={item} className="flex items-center gap-2">
-                    <span className="w-1.5 h-1.5 rounded-full bg-accent-gold flex-shrink-0" />
+                  <li key={item} className="flex items-start gap-2">
+                    <span className="w-1.5 h-1.5 rounded-full bg-accent-gold flex-shrink-0 mt-1.5" />
                     {item}
                   </li>
                 ))}
@@ -175,10 +177,25 @@ export default function Home() {
           </svg>
         </div>
 
-        <div className="max-w-5xl mx-auto px-margin-mobile md:px-margin-desktop text-center mt-0 md:mt-12">
-          <h2 className="font-headline-lg text-2xl md:text-4xl text-[#cb847b] leading-snug font-medium">
+        <div className="max-w-6xl mx-auto px-margin-mobile md:px-margin-desktop text-center mt-0 md:mt-12 space-y-6">
+          <motion.p
+            initial={{ opacity: 0, y: 20 }}
+            whileInView={{ opacity: 1, y: 0 }}
+            viewport={{ once: true, margin: "-80px" }}
+            transition={{ duration: 0.7, ease: "easeOut" }}
+            className="font-headline-lg text-2xl md:text-3xl text-[#cb847b] leading-snug font-medium"
+          >
             Many leaders spend years developing their role… while slowly becoming disconnected from themselves underneath it.
-          </h2>
+          </motion.p>
+          <motion.p
+            initial={{ opacity: 0, y: 20 }}
+            whileInView={{ opacity: 1, y: 0 }}
+            viewport={{ once: true, margin: "-80px" }}
+            transition={{ duration: 0.7, ease: "easeOut", delay: 0.3 }}
+            className="font-headline-lg text-2xl md:text-3xl text-[#cb847b] leading-snug font-medium"
+          >
+            When leadership becomes disconnected from identity, it can become exhausting instead of sustainable. But when leaders reconnect to WHO they are, leadership becomes more grounded, authentic, and impactful.
+          </motion.p>
           <div className="mt-8 space-y-2">
             <p className="font-body-lg text-xs uppercase tracking-widest text-on-surface-variant max-w-2xl mx-auto font-semibold">
               Sustainable leadership is not just about managing workload.
@@ -251,9 +268,9 @@ export default function Home() {
                 </div>
               </div>
 
-              <p className="font-body-lg text-base md:text-lg text-on-surface-variant leading-relaxed pt-2">
+              {/* <p className="font-body-lg text-base md:text-lg text-on-surface-variant leading-relaxed pt-2">
                 When leadership becomes disconnected from identity, it can become exhausting instead of sustainable. But when leaders reconnect to WHO they are, leadership becomes more grounded, authentic, and impactful.
-              </p>
+              </p> */}
             </div>
           </motion.div>
 
@@ -366,8 +383,8 @@ export default function Home() {
                     "Strengthen sustainable leadership practices",
                     "Lead authentically without losing themselves",
                   ].map((item) => (
-                    <li key={item} className="flex items-center gap-2.5 text-sm text-on-surface-variant font-body-md">
-                      <span className="w-1.5 h-1.5 rounded-full bg-accent-gold flex-shrink-0" />
+                    <li key={item} className="flex items-start gap-2.5 text-sm text-on-surface-variant font-body-md">
+                      <span className="w-1.5 h-1.5 rounded-full bg-accent-gold flex-shrink-0 mt-1.5" />
                       {item}
                     </li>
                   ))}
